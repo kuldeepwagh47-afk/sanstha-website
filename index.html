@@ -973,5 +973,50 @@
     renderObjectiveTab('edu');
     renderAccordions();
   </script>
-</body>
+</body><script>
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwf-CBrcMXgK5-r1ntEct_Hk1EQF9ALiNiS7RPwz9UAOmp0uUdgKgWdJNvGpgg87xqq7A/exec";
+
+  const form = document.getElementById("membershipForm");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const membershipType = document.getElementById("membershipType").value;
+
+      const regDate = new Date().toLocaleDateString("en-IN");
+      const regId = "SSK-" + Math.floor(100000 + Math.random() * 900000);
+
+      // 1. Show instant Registration Certificate on screen (if present in HTML)
+      if (document.getElementById("certName")) {
+        document.getElementById("certName").textContent = name;
+        document.getElementById("certType").textContent = membershipType;
+        document.getElementById("certId").textContent = regId;
+        document.getElementById("certDate").textContent = regDate;
+        document.getElementById("certificateCard").classList.remove("hidden");
+      }
+
+      // 2. Save permanently to Google Sheet (+ send confirmation email)
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          reg_id: regId,
+          name: name,
+          email: email,
+          phone: phone,
+          membership_type: membershipType
+        })
+      }).then(() => {
+        alert("Registration saved! Your Registration ID is " + regId);
+      }).catch((err) => {
+        console.error("Error:", err);
+        alert("Could not save registration. Please check your internet connection and try again.");
+      });
+    });
+  }
+</script>
 </html>
