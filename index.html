@@ -501,32 +501,167 @@
 
     function downloadCertificate() {
       if (!lastMember) return;
-      const w = window.open('', '_blank', 'width=850,height=600');
+      const w = window.open('', '_blank', 'width=960,height=700');
       w.document.write(`
-        <html><head><title>Membership Certificate - ${lastMember.regId}</title>
-        <style>
-          body{font-family:Arial,sans-serif;text-align:center;padding:40px;background:#f8fafc;}
-          .cert{border:10px double #0a2463;padding:40px;background:#fff;max-width:720px;margin:auto;position:relative;}
-          .tri{height:8px;background:linear-gradient(90deg,#FF9933 33%,#fff 33% 66%,#138808 66%);margin-bottom:25px;}
-          h1{color:#0a2463;margin:5px 0;font-size:22px;}
-          h2{color:#ea580c;margin:20px 0 10px;font-size:26px;}
-          .name{font-size:28px;font-weight:bold;color:#0a2463;border-bottom:2px solid #cbd5e1;display:inline-block;padding:4px 24px;margin:12px 0;}
-        </style></head>
+        <!DOCTYPE html>
+        <html lang="mr">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Certificate - ${lastMember.regId}</title>
+          <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+          <style>
+            * { box-sizing: border-box; }
+            body {
+              margin: 0; padding: 30px; background: #e2e8f0;
+              font-family: 'Noto Sans Devanagari', Arial, sans-serif;
+              display: flex; flex-direction: column; align-items: center;
+            }
+            .cert-outer {
+              width: 860px; background: #fffdf7; padding: 14px;
+              box-shadow: 0 20px 45px rgba(10,36,99,0.18);
+              border: 4px solid #0a2463;
+            }
+            .cert-inner {
+              border: 2px solid #d97706; padding: 32px 44px;
+              position: relative; text-align: center;
+              background-image: radial-gradient(rgba(217,119,6,0.06) 1px, transparent 1px);
+              background-size: 18px 18px;
+            }
+            /* Decorative Gold Corners */
+            .corner {
+              position: absolute; width: 28px; height: 28px;
+              border: 4px solid #d97706;
+            }
+            .tl { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+            .tr { top: 8px; right: 8px; border-left: 0; border-bottom: 0; }
+            .bl { bottom: 8px; left: 8px; border-right: 0; border-top: 0; }
+            .br { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+
+            .tricolor {
+              height: 7px; width: 100%; border-radius: 4px; margin-bottom: 18px;
+              background: linear-gradient(90deg, #FF9933 0% 33.33%, #ffffff 33.33% 66.66%, #138808 66.66% 100%);
+              border: 1px solid #e2e8f0;
+            }
+            .emblem {
+              width: 66px; height: 66px; margin: 0 auto 10px;
+              border-radius: 50%; background: #0a2463; color: #fff;
+              border: 3px solid #d97706; display: flex; align-items: center; justify-content: center;
+            }
+            .org-name {
+              color: #0a2463; font-size: 22px; font-weight: 800; margin: 4px 0;
+            }
+            .org-sub {
+              color: #475569; font-size: 12px; font-weight: 600; margin: 0 0 18px;
+            }
+            .badge {
+              display: inline-block; background: #0a2463; color: #fde68a;
+              padding: 6px 26px; border-radius: 30px; font-size: 18px; font-weight: 700;
+              letter-spacing: 0.5px; margin-bottom: 18px;
+            }
+            .lead { font-size: 15px; color: #334155; margin: 6px 0; }
+            .member-name {
+              font-family: 'Playfair Display', 'Noto Sans Devanagari', serif;
+              font-size: 32px; font-weight: 700; color: #0a2463;
+              display: inline-block; padding: 6px 36px; margin: 10px 0 14px;
+              border-bottom: 2.5px solid #d97706;
+            }
+            .desc {
+              font-size: 15px; color: #1e293b; max-width: 640px; margin: 0 auto 20px; line-height: 1.7;
+            }
+            .meta-box {
+              display: inline-flex; gap: 28px; padding: 8px 24px;
+              background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px;
+              font-size: 13px; color: #0f172a; margin-bottom: 32px;
+            }
+            .footer-row {
+              display: flex; justify-content: space-between; align-items: flex-end;
+              margin-top: 24px; padding: 0 20px;
+            }
+            .sig-block { width: 170px; text-align: center; }
+            .sig-line { border-top: 1.5px solid #0a2463; margin-bottom: 6px; }
+            .sig-title { font-size: 13px; font-weight: 700; color: #0a2463; }
+            .sig-sub { font-size: 11px; color: #64748b; }
+            .seal {
+              width: 82px; height: 82px; border-radius: 50%;
+              border: 2px dashed #138808; color: #138808;
+              display: flex; flex-direction: column; align-items: center; justify-content: center;
+              font-size: 10px; font-weight: 700; transform: rotate(-10deg);
+              background: rgba(19,136,8,0.04);
+            }
+            .print-btn {
+              margin-top: 20px; padding: 12px 28px; background: #0a2463; color: #fff;
+              border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer;
+            }
+            .print-btn:hover { background: #16386b; }
+            @media print {
+              body { background: #fff; padding: 0; }
+              .cert-outer { box-shadow: none; width: 100%; }
+              .print-btn { display: none; }
+            }
+          </style>
+        </head>
         <body>
-          <div class="cert">
-            <div class="tri"></div>
-            <h1>शैक्षणिक, सामाजिक, सांस्कृतिक व क्रीडा बहुउद्देशीय संस्था</h1>
-            <p style="font-size:13px;color:#475569;">नाशिक, महाराष्ट्र • Societies Act 1860 & Public Trusts Act 1950</p>
-            <h2>सभासदत्व नोंदणी प्रमाणपत्र</h2>
-            <p>प्रमाणित करण्यात येते की,</p>
-            <div class="name">${lastMember.name}</div>
-            <p>यांनी संस्थेचे <strong>"${lastMember.type}"</strong> म्हणून यशस्वीरित्या नोंदणी केली आहे.</p>
-            <p style="margin-top:25px;font-size:14px;"><strong>नोंदणी क्रमांक:</strong> ${lastMember.regId} &nbsp;|&nbsp; <strong>दिनांक:</strong> ${lastMember.date}</p>
-            <br/><button onclick="window.print()" style="padding:10px 22px;background:#0a2463;color:#fff;border:none;border-radius:6px;cursor:pointer;">Print / Save as PDF</button>
+          <div class="cert-outer">
+            <div class="cert-inner">
+              <div class="corner tl"></div><div class="corner tr"></div>
+              <div class="corner bl"></div><div class="corner br"></div>
+
+              <div class="tricolor"></div>
+
+              <div class="emblem">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="2.5" />
+                  <path d="M12 3v6.5M12 14.5V21M3 12h6.5M14.5 12H21" />
+                </svg>
+              </div>
+
+              <div class="org-name">शैक्षणिक, सामाजिक, सांस्कृतिक व क्रीडा बहुउद्देशीय संस्था</div>
+              <div class="org-sub">नाशिक, महाराष्ट्र • नोंदणी अधिनियम १८६० व सार्वजनिक विश्वस्त कायदा १९५० अंतर्गत कार्यरत</div>
+
+              <div class="badge">सभासदत्व नोंदणी प्रमाणपत्र</div>
+
+              <p class="lead">प्रमाणित करण्यात येते की,</p>
+              <div class="member-name">${lastMember.name}</div>
+              <p class="desc">
+                यांनी संस्थेच्या ध्येय व उद्दिष्टांवर विश्वास ठेवून <strong>"${lastMember.type}"</strong> म्हणून
+                यशस्वीरित्या ऑनलाइन नोंदणी पूर्ण केली आहे. संस्थेच्या सामाजिक, शैक्षणिक, सांस्कृतिक व क्रीडा
+                उपक्रमांत त्यांच्या सक्रिय सहभागाबद्दल मनःपूर्वक अभिनंदन!
+              </p>
+
+              <div class="meta-box">
+                <span><strong>नोंदणी क्रमांक:</strong> ${lastMember.regId}</span>
+                <span><strong>नोंदणी दिनांक:</strong> ${lastMember.date}</span>
+              </div>
+
+              <div class="footer-row">
+                <div class="sig-block">
+                  <div class="sig-line"></div>
+                  <div class="sig-title">सचिव (Secretary)</div>
+                  <div class="sig-sub">नाशिक, महाराष्ट्र</div>
+                </div>
+
+                <div class="seal">
+                  <span>★ अधिकृत ★</span>
+                  <span>संस्था शिक्का</span>
+                  <span>नाशिक</span>
+                </div>
+
+                <div class="sig-block">
+                  <div class="sig-line"></div>
+                  <div class="sig-title">अध्यक्ष (President)</div>
+                  <div class="sig-sub">नाशिक, महाराष्ट्र</div>
+                </div>
+              </div>
+            </div>
           </div>
-        </body></html>`);
+
+          <button class="print-btn" onclick="window.print()">🖨️ प्रिंट / PDF मध्ये सेव्ह करा</button>
+        </body>
+        </html>`);
       w.document.close();
     }
   </script>
 </body>
 </html>
+     
