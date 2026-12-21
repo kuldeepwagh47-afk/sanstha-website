@@ -1,915 +1,465 @@
 <!DOCTYPE html>
-<html lang="mr" class="scroll-smooth">
+<html lang="mr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>शैक्षणिक, सामाजिक, सांस्कृतिक व क्रीडा बहुउद्देशीय संस्था | नाशिक, महाराष्ट्र</title>
-  <!-- Google Fonts: Noto Sans Devanagari & Poppins -->
+  <title>शैक्षणिक, सामाजिक, सांस्कृतिक व क्रीडा बहुउद्देशीय संस्था | नाशिक</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            navy: {
-              50: '#eef2f9',
-              100: '#d8e2f1',
-              700: '#1f3f72',
-              800: '#1b365d',
-              900: '#122440',
-            },
-            saffron: {
-              50: '#fff8ec',
-              100: '#ffedd0',
-              500: '#d97706',
-              600: '#b45309',
-              700: '#92400e',
-            },
-            cream: '#fdfbf7',
+            navy: { 700: '#16386b', 800: '#0a2463', 900: '#071947' },
+            saffron: { 50: '#fff7ed', 100: '#ffedd5', 500: '#f97316', 600: '#ea580c' },
+            indgreen: { 50: '#ecfdf5', 600: '#138808', 700: '#0f6b06' },
           },
           fontFamily: {
             sans: ['"Noto Sans Devanagari"', 'Poppins', 'system-ui', 'sans-serif'],
-            display: ['Poppins', '"Noto Sans Devanagari"', 'sans-serif'],
           },
         },
       },
     };
   </script>
   <style>
-    .accordion-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.3s ease-out;
+    .tricolor-bar {
+      height: 5px;
+      background: linear-gradient(90deg, #FF9933 0% 33.33%, #FFFFFF 33.33% 66.66%, #138808 66.66% 100%);
     }
-    .accordion-item.open .accordion-content {
-      grid-template-rows: 1fr;
-    }
-    .accordion-inner {
-      overflow: hidden;
-    }
-    .accordion-item.open .accordion-chevron {
-      transform: rotate(180deg);
-    }
-    .hero-pattern {
-      background-image: radial-gradient(rgba(217, 119, 6, 0.14) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-    .fade-in {
-      animation: fadeIn 0.35s ease-out;
-    }
+    .page-view { display: none; animation: fadeIn 0.28s ease-out; }
+    .page-view.active { display: block; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    .nav-tab.active {
+      color: #0a2463;
+      border-bottom: 3px solid #FF9933;
+      font-weight: 700;
+    }
   </style>
 </head>
-<body class="bg-cream text-slate-800 font-sans antialiased selection:bg-saffron-100 selection:text-navy-900">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
 
-  <!-- 1. STICKY HEADER & NAVIGATION -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+  <!-- TOP TRICOLOR & UTILITY BAR -->
+  <div class="tricolor-bar w-full"></div>
+  <div class="bg-navy-900 text-slate-200 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-2">
+      <p class="truncate">
+        <span data-mr="नाशिक, महाराष्ट्र • नोंदणीकृत ना-नफा सेवाभावी संस्था" data-en="Nashik, Maharashtra • Registered Non-Profit Organization">नाशिक, महाराष्ट्र • नोंदणीकृत ना-नफा सेवाभावी संस्था</span>
+      </p>
+      <div class="flex items-center gap-3 shrink-0">
+        <button id="langToggle" type="button" class="px-2.5 py-0.5 rounded bg-white/15 hover:bg-white/25 text-white font-semibold cursor-pointer">
+          EN / मरा
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER & CLEAN TABS -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 md:h-20 gap-3">
-        <!-- Brand / Emblem -->
-        <a href="#home" class="flex items-center gap-3 min-w-0 group">
-          <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-navy-800 text-saffron-100 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-navy-900 transition">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="8" r="3" fill="currentColor" fill-opacity="0.25" />
-              <path d="M12 2v2M4.93 4.93l1.41 1.41M19.07 4.93l-1.41 1.41" />
-              <path d="M2 19.5A8.5 8.5 0 0 1 12 13a8.5 8.5 0 0 1 10 6.5" />
-              <path d="M12 13v8" />
+        <!-- Brand -->
+        <button type="button" onclick="switchPage('home')" class="flex items-center gap-3 text-left min-w-0 cursor-pointer">
+          <div class="w-11 h-11 rounded-full bg-navy-800 text-white border-2 border-amber-500 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="2.5" />
+              <path d="M12 3v6.5M12 14.5V21M3 12h6.5M14.5 12H21" />
             </svg>
           </div>
           <div class="min-w-0">
-            <p class="text-xs sm:text-sm md:text-base font-bold text-navy-900 leading-tight truncate">
-              <span data-mr="शैक्षणिक, सामाजिक, सांस्कृतिक व क्रीडा बहुउद्देशीय संस्था" data-en="Multipurpose Educational, Social, Cultural & Sports Org">शैक्षणिक, सामाजिक, सांस्कृतिक व क्रीडा बहुउद्देशीय संस्था</span>
-            </p>
-            <p class="text-[11px] sm:text-xs text-saffron-600 font-medium truncate">
-              <span data-mr="नाशिक, महाराष्ट्र • ना-नफा सेवाभावी संस्था" data-en="Nashik, Maharashtra • Non-Profit Service Organization">नाशिक, महाराष्ट्र • ना-नफा सेवाभावी संस्था</span>
+            <h1 class="text-xs sm:text-sm md:text-base font-extrabold text-navy-900 leading-tight truncate"
+                data-mr="शैक्षणिक, सामाजिक, सांस्कृतिक व क्रीडा बहुउद्देशीय संस्था"
+                data-en="Educational, Social, Cultural & Sports Multipurpose Org">
+              शैक्षणिक, सामाजिक, सांस्कृतिक व क्रीडा बहुउद्देशीय संस्था
+            </h1>
+            <p class="text-[11px] text-slate-500 font-medium truncate"
+               data-mr="नाशिक, महाराष्ट्र • Societies Act 1860 & Public Trusts Act 1950"
+               data-en="Nashik, Maharashtra • Societies Act 1860 & Public Trusts Act 1950">
+              नाशिक, महाराष्ट्र • Societies Act 1860 & Public Trusts Act 1950
             </p>
           </div>
-        </a>
+        </button>
 
-        <!-- Desktop Nav -->
-        <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-700" aria-label="Main navigation">
-          <a href="#home" class="hover:text-saffron-600 transition" data-mr="मुख्यपृष्ठ" data-en="Home">मुख्यपृष्ठ</a>
-          <a href="#about" class="hover:text-saffron-600 transition" data-mr="आमच्याविषयी" data-en="About">आमच्याविषयी</a>
-          <a href="#objectives" class="hover:text-saffron-600 transition" data-mr="उद्दिष्टे" data-en="Objectives">उद्दिष्टे</a>
-          <a href="#membership" class="hover:text-saffron-600 transition" data-mr="सभासदत्व" data-en="Membership">सभासदत्व</a>
-          <a href="#committee" class="hover:text-saffron-600 transition" data-mr="कार्यकारिणी" data-en="Committee">कार्यकारिणी</a>
-          <a href="#bylaws" class="hover:text-saffron-600 transition" data-mr="नियमावली" data-en="Bye-Laws">नियमावली</a>
-          <a href="#contact" class="hover:text-saffron-600 transition" data-mr="संपर्क" data-en="Contact">संपर्क</a>
-        </nav>
-
-        <!-- Actions: Language Toggle + CTA + Mobile Menu -->
+        <!-- Primary Action -->
         <div class="flex items-center gap-2 shrink-0">
-          <button
-            id="langToggle"
-            type="button"
-            class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-slate-50 text-xs font-semibold text-navy-800 hover:bg-slate-100 transition cursor-pointer"
-            title="Switch Language / भाषा बदला"
-          >
-            EN / मरा
-          </button>
-          <button
-            type="button"
-            onclick="openMembershipModal()"
-            class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
-          >
+          <button type="button" onclick="openMembershipModal()"
+                  class="px-4 py-2 rounded-lg bg-saffron-500 hover:bg-saffron-600 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
             <span data-mr="सभासद व्हा" data-en="Join Us">सभासद व्हा</span>
-          </button>
-          <button
-            id="mobileMenuBtn"
-            type="button"
-            class="lg:hidden p-2 rounded-lg text-navy-900 hover:bg-slate-100 transition"
-            aria-label="Toggle Menu"
-          >
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
           </button>
         </div>
       </div>
 
-      <!-- Mobile Dropdown Menu -->
-      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100">
-        <div class="grid grid-cols-2 gap-2 text-sm font-medium text-slate-700">
-          <a href="#home" class="mobile-link px-3 py-2 rounded-lg hover:bg-saffron-50 hover:text-saffron-700" data-mr="मुख्यपृष्ठ" data-en="Home">मुख्यपृष्ठ</a>
-          <a href="#about" class="mobile-link px-3 py-2 rounded-lg hover:bg-saffron-50 hover:text-saffron-700" data-mr="आमच्याविषयी" data-en="About">आमच्याविषयी</a>
-          <a href="#objectives" class="mobile-link px-3 py-2 rounded-lg hover:bg-saffron-50 hover:text-saffron-700" data-mr="उद्दिष्टे" data-en="Objectives">उद्दिष्टे</a>
-          <a href="#membership" class="mobile-link px-3 py-2 rounded-lg hover:bg-saffron-50 hover:text-saffron-700" data-mr="सभासदत्व" data-en="Membership">सभासदत्व</a>
-          <a href="#committee" class="mobile-link px-3 py-2 rounded-lg hover:bg-saffron-50 hover:text-saffron-700" data-mr="कार्यकारिणी" data-en="Committee">कार्यकारिणी</a>
-          <a href="#bylaws" class="mobile-link px-3 py-2 rounded-lg hover:bg-saffron-50 hover:text-saffron-700" data-mr="नियमावली" data-en="Bye-Laws">नियमावली</a>
-          <a href="#contact" class="mobile-link px-3 py-2 rounded-lg hover:bg-saffron-50 hover:text-saffron-700" data-mr="संपर्क" data-en="Contact">संपर्क</a>
-          <button
-            type="button"
-            onclick="openMembershipModal()"
-            class="px-3 py-2 rounded-lg bg-saffron-500 text-white font-semibold text-center"
-          >
-            <span data-mr="सभासद व्हा" data-en="Join Us">सभासद व्हा</span>
-          </button>
-        </div>
-      </div>
+      <!-- Clean Main Tab Bar -->
+      <nav class="flex items-center gap-1 sm:gap-6 overflow-x-auto no-scrollbar border-t border-slate-100 text-xs sm:text-sm font-medium text-slate-600">
+        <button type="button" data-page="home" class="nav-tab active whitespace-nowrap py-3 px-2 cursor-pointer" data-mr="मुख्यपृष्ठ" data-en="Home">मुख्यपृष्ठ</button>
+        <button type="button" data-page="gallery" class="nav-tab whitespace-nowrap py-3 px-2 cursor-pointer" data-mr="प्रकल्प व छायाचित्रे" data-en="Projects & Photos">प्रकल्प व छायाचित्रे</button>
+        <button type="button" data-page="objectives" class="nav-tab whitespace-nowrap py-3 px-2 cursor-pointer" data-mr="उद्दिष्टे" data-en="Objectives">उद्दिष्टे</button>
+        <button type="button" data-page="legal" class="nav-tab whitespace-nowrap py-3 px-2 cursor-pointer" data-mr="संघटना व कायदेशीर माहिती" data-en="Structure & Legal">संघटना व कायदेशीर माहिती</button>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <!-- 2. HERO SECTION -->
-    <section id="home" class="relative bg-navy-900 text-white overflow-hidden">
-      <div class="hero-pattern absolute inset-0 opacity-60 pointer-events-none"></div>
-      <div class="absolute -top-24 -right-24 w-96 h-96 bg-saffron-500/20 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-navy-700/60 rounded-full blur-3xl pointer-events-none"></div>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-28">
-        <div class="max-w-3xl">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-saffron-500/40 text-saffron-100 text-xs sm:text-sm font-medium mb-6">
-            <span class="w-2 h-2 rounded-full bg-saffron-500"></span>
-            <span data-mr="संविधान व नियमावली (BYE-LAWS) • नाशिक, महाराष्ट्र" data-en="Constitution & Bye-Laws • Nashik, Maharashtra">संविधान व नियमावली (BYE-LAWS) • नाशिक, महाराष्ट्र</span>
+    <!-- ==================== TAB 1: HOME (NEAT & CLEAN) ==================== -->
+    <section id="page-home" class="page-view active space-y-10">
+
+      <!-- Clean Official Hero Banner -->
+      <div class="relative rounded-2xl overflow-hidden bg-navy-800 text-white shadow-lg">
+        <div class="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-800/95 to-navy-700/80"></div>
+        <div class="relative px-6 py-12 sm:px-12 sm:py-16 max-w-3xl">
+          <span class="inline-block px-3 py-1 rounded bg-white/10 border border-white/20 text-amber-200 text-xs font-semibold mb-4">
+            <span data-mr="नाशिक, महाराष्ट्र • सेवाभावी व ना-नफा संस्था" data-en="Nashik, Maharashtra • Non-Profit Service Org">नाशिक, महाराष्ट्र • सेवाभावी व ना-नफा संस्था</span>
           </span>
-
-          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight mb-5">
-            <span data-mr="शैक्षणिक, सामाजिक, सांस्कृतिक व क्रीडा बहुउद्देशीय संस्था" data-en="Educational, Social, Cultural & Sports Multipurpose Organization">शैक्षणिक, सामाजिक, सांस्कृतिक व क्रीडा बहुउद्देशीय संस्था</span>
-          </h1>
-
-          <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8 max-w-2xl">
-            <span
-              data-mr="धर्मनिरपेक्ष, सामाजिक, सेवाभावी, शैक्षणिक आणि ना-नफा तत्त्वावर कार्य करणारी संस्था. सुरुवातीला नाशिक जिल्ह्यात व पुढे संपूर्ण महाराष्ट्र आणि भारतभर सर्वांगीण समाजविकासासाठी कटिबद्ध."
-              data-en="A secular, social, charitable, educational, and non-profit organization headquartered in Nashik, committed to holistic community development across Maharashtra and India."
-            >धर्मनिरपेक्ष, सामाजिक, सेवाभावी, शैक्षणिक आणि ना-नफा तत्त्वावर कार्य करणारी संस्था. सुरुवातीला नाशिक जिल्ह्यात व पुढे संपूर्ण महाराष्ट्र आणि भारतभर सर्वांगीण समाजविकासासाठी कटिबद्ध.</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold leading-snug mb-4">
+            <span data-mr="शिक्षण, समाजसेवा, संस्कृती आणि क्रीडा क्षेत्रात सर्वांगीण प्रगती" data-en="Holistic Growth in Education, Social Service, Culture & Sports">शिक्षण, समाजसेवा, संस्कृती आणि क्रीडा क्षेत्रात सर्वांगीण प्रगती</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-200 mb-7 leading-relaxed">
+            <span data-mr="धर्मनिरपेक्ष, लोकशाही व पारदर्शक तत्त्वांवर आधारित नाशिक जिल्ह्यातील बहुउद्देशीय संस्था." data-en="A secular, democratic, and transparent multipurpose organization serving Nashik district.">धर्मनिरपेक्ष, लोकशाही व पारदर्शक तत्त्वांवर आधारित नाशिक जिल्ह्यातील बहुउद्देशीय संस्था.</span>
           </p>
-
-          <div class="flex flex-col sm:flex-row gap-3.5">
-            <a
-              href="#objectives"
-              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white font-semibold shadow-lg shadow-saffron-500/20 transition"
-            >
-              <span data-mr="संस्थेची उद्दिष्टे पहा" data-en="Explore Our Objectives">संस्थेची उद्दिष्टे पहा</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </a>
-            <button
-              type="button"
-              onclick="openMembershipModal()"
-              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold transition cursor-pointer"
-            >
-              <span data-mr="सभासदत्वासाठी अर्ज करा" data-en="Apply for Membership">सभासदत्वासाठी अर्ज करा</span>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="openMembershipModal()" class="px-6 py-3 rounded-lg bg-saffron-500 hover:bg-saffron-600 text-white font-bold text-sm shadow cursor-pointer">
+              <span data-mr="ऑनलाइन सभासदत्व नोंदणी" data-en="Apply for Membership">ऑनलाइन सभासदत्व नोंदणी</span>
+            </button>
+            <button type="button" onclick="switchPage('legal')" class="px-6 py-3 rounded-lg bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-sm cursor-pointer">
+              <span data-mr="संघटना व कायदेशीर माहिती" data-en="Structure & Legal Info">संघटना व कायदेशीर माहिती</span>
             </button>
           </div>
-
-          <!-- Quick Key Highlights -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 pt-8 border-t border-white/15">
-            <div>
-              <p class="text-2xl font-bold text-saffron-100">४</p>
-              <p class="text-xs sm:text-sm text-slate-300" data-mr="प्रमुख कार्यक्षेत्र स्तंभ" data-en="Core Mission Pillars">प्रमुख कार्यक्षेत्र स्तंभ</p>
-            </div>
-            <div>
-              <p class="text-2xl font-bold text-saffron-100">१२</p>
-              <p class="text-xs sm:text-sm text-slate-300" data-mr="घटनेतील प्रकरणे" data-en="Constitution Chapters">घटनेतील प्रकरणे</p>
-            </div>
-            <div>
-              <p class="text-2xl font-bold text-saffron-100">४३</p>
-              <p class="text-xs sm:text-sm text-slate-300" data-mr="संविधानात्मक नियम" data-en="Governance Rules">संविधानात्मक नियम</p>
-            </div>
-            <div>
-              <p class="text-2xl font-bold text-saffron-100">३ वर्षे</p>
-              <p class="text-xs sm:text-sm text-slate-300" data-mr="कार्यकारिणी कार्यकाळ" data-en="Committee Tenure">कार्यकारिणी कार्यकाळ</p>
-            </div>
-          </div>
         </div>
       </div>
-    </section>
 
-    <!-- 3. ABOUT / CORE PRINCIPLES -->
-    <section id="about" class="py-16 md:py-20 bg-white border-b border-slate-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <p class="text-xs font-bold uppercase tracking-widest text-saffron-600 mb-2" data-mr="प्रकरण १ • प्राथमिक माहिती" data-en="Chapter 1 • Basic Information">प्रकरण १ • प्राथमिक माहिती</p>
-          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 mb-3" data-mr="संस्थेचे स्वरूप व मूलभूत तत्त्वे" data-en="Nature & Core Principles of the Organization">संस्थेचे स्वरूप व मूलभूत तत्त्वे</h2>
-          <p class="text-sm sm:text-base text-slate-600" data-mr="लोकशाही, समता, बंधुता आणि पारदर्शक कारभारावर आधारित आमची कार्यपद्धती." data-en="Guided by democracy, equality, fraternity, and complete transparency.">लोकशाही, समता, बंधुता आणि पारदर्शक कारभारावर आधारित आमची कार्यपद्धती.</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="p-6 rounded-2xl bg-cream border border-slate-200 hover:border-saffron-500/50 hover:shadow-md transition">
-            <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-            </div>
-            <h3 class="text-lg font-bold text-navy-900 mb-1" data-mr="कार्यक्षेत्र" data-en="Area of Operation">कार्यक्षेत्र</h3>
-            <p class="text-xs font-semibold text-saffron-600 mb-2" data-mr="नियम ३" data-en="Rule 3">नियम ३</p>
-            <p class="text-sm text-slate-600 leading-relaxed" data-mr="सुरुवातीला नाशिक जिल्हा व पुढे संपूर्ण महाराष्ट्र तसेच आवश्यकतेनुसार भारतभर कार्यक्षेत्र राहील." data-en="Initially operating in Nashik district, expanding across Maharashtra and India as needed.">सुरुवातीला नाशिक जिल्हा व पुढे संपूर्ण महाराष्ट्र तसेच आवश्यकतेनुसार भारतभर कार्यक्षेत्र राहील.</p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-cream border border-slate-200 hover:border-saffron-500/50 hover:shadow-md transition">
-            <div class="w-12 h-12 rounded-xl bg-saffron-50 text-saffron-600 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-              </svg>
-            </div>
-            <h3 class="text-lg font-bold text-navy-900 mb-1" data-mr="संस्थेचे स्वरूप" data-en="Secular & Non-Profit">संस्थेचे स्वरूप</h3>
-            <p class="text-xs font-semibold text-saffron-600 mb-2" data-mr="नियम ४" data-en="Rule 4">नियम ४</p>
-            <p class="text-sm text-slate-600 leading-relaxed" data-mr="धर्मनिरपेक्ष, सामाजिक, सेवाभावी, शैक्षणिक व ना-नफा तत्त्वावर कार्य करणारी संस्था." data-en="Strictly secular, social, charitable, educational, and working on a no-profit basis.">धर्मनिरपेक्ष, सामाजिक, सेवाभावी, शैक्षणिक व ना-नफा तत्त्वावर कार्य करणारी संस्था.</p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-cream border border-slate-200 hover:border-saffron-500/50 hover:shadow-md transition">
-            <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-            </div>
-            <h3 class="text-lg font-bold text-navy-900 mb-1" data-mr="समान संधी" data-en="Equal Opportunity">समान संधी</h3>
-            <p class="text-xs font-semibold text-saffron-600 mb-2" data-mr="नियम ४ व ९" data-en="Rules 4 & 9">नियम ४ व ९</p>
-            <p class="text-sm text-slate-600 leading-relaxed" data-mr="जात, धर्म, पंथ, लिंग, भाषा किंवा राजकीय पक्षाच्या पलीकडे जाऊन सर्व घटकांना समान संधी." data-en="Inclusive opportunity for all, beyond caste, religion, gender, language, or political affiliation.">जात, धर्म, पंथ, लिंग, भाषा किंवा राजकीय पक्षाच्या पलीकडे जाऊन सर्व घटकांना समान संधी.</p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-cream border border-slate-200 hover:border-saffron-500/50 hover:shadow-md transition">
-            <div class="w-12 h-12 rounded-xl bg-saffron-50 text-saffron-600 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
-            </div>
-            <h3 class="text-lg font-bold text-navy-900 mb-1" data-mr="पारदर्शकता" data-en="Full Transparency">पारदर्शकता</h3>
-            <p class="text-xs font-semibold text-saffron-600 mb-2" data-mr="नियम ४ व ३६" data-en="Rules 4 & 36">नियम ४ व ३६</p>
-            <p class="text-sm text-slate-600 leading-relaxed" data-mr="संस्थेचे संपूर्ण उत्पन्न केवळ संस्थेच्या उद्दिष्टांसाठीच वापरले जाईल. वैयक्तिक लाभास पूर्णतः बंदी." data-en="All income is used solely for organizational objectives. Zero personal benefit permitted.">संस्थेचे संपूर्ण उत्पन्न केवळ संस्थेच्या उद्दिष्टांसाठीच वापरले जाईल. वैयक्तिक लाभास पूर्णतः बंदी.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. FOUR CORE PILLARS / OBJECTIVES (Interactive Tabs) -->
-    <section id="objectives" class="py-16 md:py-20 bg-cream">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <p class="text-xs font-bold uppercase tracking-widest text-saffron-600 mb-2" data-mr="प्रकरण २ • नियम ५ ते ८" data-en="Chapter 2 • Rules 5 to 8">प्रकरण २ • नियम ५ ते ८</p>
-          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 mb-3" data-mr="संस्थेची प्रमुख उद्दिष्टे" data-en="Four Core Pillars & Objectives">संस्थेची प्रमुख उद्दिष्टे</h2>
-          <p class="text-sm sm:text-base text-slate-600" data-mr="शिक्षण, समाजसेवा, संस्कृती आणि क्रीडा या चार मुख्य स्तंभांतून सर्वांगीण विकास." data-en="Driving community empowerment through Education, Social Welfare, Culture, and Sports.">शिक्षण, समाजसेवा, संस्कृती आणि क्रीडा या चार मुख्य स्तंभांतून सर्वांगीण विकास.</p>
-        </div>
-
-        <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-8" role="tablist">
-          <button type="button" data-tab="edu" class="obj-tab active px-5 py-2.5 rounded-xl font-semibold text-sm transition cursor-pointer bg-navy-800 text-white shadow-sm">
-            <span data-mr="१. शैक्षणिक उद्दिष्टे" data-en="1. Educational">१. शैक्षणिक उद्दिष्टे</span>
-          </button>
-          <button type="button" data-tab="soc" class="obj-tab px-5 py-2.5 rounded-xl font-semibold text-sm transition cursor-pointer bg-white text-navy-800 border border-slate-200 hover:border-saffron-500">
-            <span data-mr="२. सामाजिक उद्दिष्टे" data-en="2. Social">२. सामाजिक उद्दिष्टे</span>
-          </button>
-          <button type="button" data-tab="cul" class="obj-tab px-5 py-2.5 rounded-xl font-semibold text-sm transition cursor-pointer bg-white text-navy-800 border border-slate-200 hover:border-saffron-500">
-            <span data-mr="३. सांस्कृतिक उद्दिष्टे" data-en="3. Cultural">३. सांस्कृतिक उद्दिष्टे</span>
-          </button>
-          <button type="button" data-tab="spo" class="obj-tab px-5 py-2.5 rounded-xl font-semibold text-sm transition cursor-pointer bg-white text-navy-800 border border-slate-200 hover:border-saffron-500">
-            <span data-mr="४. क्रीडा उद्दिष्टे" data-en="4. Sports">४. क्रीडा उद्दिष्टे</span>
+      <!-- Featured Big Events Photos (Replace URLs with your real photos anytime!) -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg sm:text-xl font-bold text-navy-900" data-mr="प्रमुख उपक्रम व कार्यक्रम" data-en="Featured Events & Highlights">प्रमुख उपक्रम व कार्यक्रम</h3>
+          <button type="button" onclick="switchPage('gallery')" class="text-xs sm:text-sm font-semibold text-navy-800 hover:text-saffron-600 cursor-pointer">
+            <span data-mr="सर्व फोटो पहा →" data-en="View All Photos →">सर्व फोटो पहा →</span>
           </button>
         </div>
 
-        <div id="objContent" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 md:p-10 max-w-5xl mx-auto"></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Big Event Card 1 -->
+          <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm group">
+            <div class="aspect-[16/10] bg-navy-800 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80" alt="Education Event" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            </div>
+            <div class="p-4">
+              <span class="text-[11px] font-bold text-saffron-600 uppercase">शैक्षणिक उपक्रम</span>
+              <h4 class="font-bold text-navy-900 mt-1" data-mr="विद्यार्थी शिष्यवृत्ती व साहित्य वाटप" data-en="Scholarship & Study Material Drive">विद्यार्थी शिष्यवृत्ती व साहित्य वाटप</h4>
+            </div>
+          </div>
+
+          <!-- Big Event Card 2 -->
+          <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm group">
+            <div class="aspect-[16/10] bg-navy-800 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=80" alt="Social Welfare Drive" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            </div>
+            <div class="p-4">
+              <span class="text-[11px] font-bold text-indgreen-600 uppercase">सामाजिक सेवा</span>
+              <h4 class="font-bold text-navy-900 mt-1" data-mr="रक्तदान शिबिर व आरोग्य तपासणी" data-en="Blood Donation & Health Camp">रक्तदान शिबिर व आरोग्य तपासणी</h4>
+            </div>
+          </div>
+
+          <!-- Big Event Card 3 -->
+          <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm group">
+            <div class="aspect-[16/10] bg-navy-800 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80" alt="Sports Tournament" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            </div>
+            <div class="p-4">
+              <span class="text-[11px] font-bold text-navy-800 uppercase">क्रीडा व संस्कृती</span>
+              <h4 class="font-bold text-navy-900 mt-1" data-mr="युवा क्रीडा स्पर्धा व सांस्कृतिक महोत्सव" data-en="Youth Sports & Cultural Festival">युवा क्रीडा स्पर्धा व सांस्कृतिक महोत्सव</h4>
+            </div>
+          </div>
+        </div>
       </div>
-    </section>
 
-    <!-- 5. MEMBERSHIP SECTION -->
-    <section id="membership" class="py-16 md:py-20 bg-white border-t border-slate-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <p class="text-xs font-bold uppercase tracking-widest text-saffron-600 mb-2" data-mr="प्रकरण ३ • नियम ९ ते १४" data-en="Chapter 3 • Rules 9 to 14">प्रकरण ३ • नियम ९ ते १४</p>
-          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 mb-3" data-mr="सभासदत्व (Membership)" data-en="Join Our Mission — Membership">सभासदत्व (Membership)</h2>
-          <p class="text-sm sm:text-base text-slate-600" data-mr="१८ वर्षे पूर्ण केलेली व संस्थेच्या उद्दिष्टांवर विश्वास असलेली कोणतीही भारतीय व्यक्ती कोणत्याही भेदभावाशिवाय सभासद होऊ शकते." data-en="Any Indian citizen aged 18+ who believes in our objectives can become a member without any discrimination.">१८ वर्षे पूर्ण केलेली व संस्थेच्या उद्दिष्टांवर विश्वास असलेली कोणतीही भारतीय व्यक्ती कोणत्याही भेदभावाशिवाय सभासद होऊ शकते.</p>
+      <!-- Compact 4-Item Summary Strip -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 text-center">
+          <p class="text-2xl font-extrabold text-navy-800">४</p>
+          <p class="text-xs text-slate-600 mt-1" data-mr="प्रमुख कार्यक्षेत्र स्तंभ" data-en="Core Pillars">प्रमुख कार्यक्षेत्र स्तंभ</p>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
-          <div class="p-5 rounded-2xl bg-cream border border-slate-200 flex items-start gap-4">
-            <span class="w-9 h-9 rounded-lg bg-navy-800 text-white font-bold flex items-center justify-center shrink-0 text-sm">१</span>
-            <div>
-              <h3 class="font-bold text-navy-900" data-mr="संस्थापक सभासद" data-en="Founder Member">संस्थापक सभासद</h3>
-              <p class="text-xs text-slate-500 mt-0.5" data-mr="संस्थेच्या स्थापनेतील मुख्य सभासद" data-en="Core founding members of the organization">संस्थेच्या स्थापनेतील मुख्य सभासद</p>
-            </div>
-          </div>
-          <div class="p-5 rounded-2xl bg-cream border border-slate-200 flex items-start gap-4">
-            <span class="w-9 h-9 rounded-lg bg-saffron-500 text-white font-bold flex items-center justify-center shrink-0 text-sm">२</span>
-            <div>
-              <h3 class="font-bold text-navy-900" data-mr="आजीवन सभासद" data-en="Life Member">आजीवन सभासद</h3>
-              <p class="text-xs text-slate-500 mt-0.5" data-mr="एकदाच निश्चित आजीवन शुल्क भरून सभासदत्व" data-en="Lifetime membership with a one-time fee">एकदाच निश्चित आजीवन शुल्क भरून सभासदत्व</p>
-            </div>
-          </div>
-          <div class="p-5 rounded-2xl bg-cream border border-slate-200 flex items-start gap-4">
-            <span class="w-9 h-9 rounded-lg bg-navy-800 text-white font-bold flex items-center justify-center shrink-0 text-sm">३</span>
-            <div>
-              <h3 class="font-bold text-navy-900" data-mr="वार्षिक सभासद" data-en="Annual Member">वार्षिक सभासद</h3>
-              <p class="text-xs text-slate-500 mt-0.5" data-mr="वार्षिक शुल्कावर आधारित सक्रिय सभासदत्व" data-en="Active membership renewed annually">वार्षिक शुल्कावर आधारित सक्रिय सभासदत्व</p>
-            </div>
-          </div>
-          <div class="p-5 rounded-2xl bg-cream border border-slate-200 flex items-start gap-4">
-            <span class="w-9 h-9 rounded-lg bg-navy-800 text-white font-bold flex items-center justify-center shrink-0 text-sm">४</span>
-            <div>
-              <h3 class="font-bold text-navy-900" data-mr="सर्वसाधारण सभासद" data-en="General Member">सर्वसाधारण सभासद</h3>
-              <p class="text-xs text-slate-500 mt-0.5" data-mr="संस्थेच्या उपक्रमांत सहभागी होणारे सभासद" data-en="Participating members in regular activities">संस्थेच्या उपक्रमांत सहभागी होणारे सभासद</p>
-            </div>
-          </div>
-          <div class="p-5 rounded-2xl bg-cream border border-slate-200 flex items-start gap-4">
-            <span class="w-9 h-9 rounded-lg bg-saffron-500 text-white font-bold flex items-center justify-center shrink-0 text-sm">५</span>
-            <div>
-              <h3 class="font-bold text-navy-900" data-mr="सन्माननीय सभासद" data-en="Honorary Member">सन्माननीय सभासद</h3>
-              <p class="text-xs text-slate-500 mt-0.5" data-mr="विशेष सामाजिक योगदान देणाऱ्या व्यक्तींसाठी" data-en="Conferred upon distinguished contributors">विशेष सामाजिक योगदान देणाऱ्या व्यक्तींसाठी</p>
-            </div>
-          </div>
-          <div class="p-5 rounded-2xl bg-cream border border-slate-200 flex items-start gap-4">
-            <span class="w-9 h-9 rounded-lg bg-navy-800 text-white font-bold flex items-center justify-center shrink-0 text-sm">६</span>
-            <div>
-              <h3 class="font-bold text-navy-900" data-mr="देणगीदार सभासद" data-en="Donor Member">देणगीदार सभासद</h3>
-              <p class="text-xs text-slate-500 mt-0.5" data-mr="आर्थिक मदत व सहकार्य करणारे देणगीदार" data-en="Supporters contributing financial aid">आर्थिक मदत व सहकार्य करणारे देणगीदार</p>
-            </div>
-          </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 text-center">
+          <p class="text-2xl font-extrabold text-saffron-600">१२</p>
+          <p class="text-xs text-slate-600 mt-1" data-mr="घटनेतील प्रकरणे" data-en="Chapters">घटनेतील प्रकरणे</p>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-          <div class="p-6 sm:p-7 rounded-2xl bg-navy-50/60 border border-navy-100">
-            <h3 class="text-lg font-bold text-navy-900 mb-4 flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-navy-800"></span>
-              <span data-mr="सभासदांचे अधिकार (नियम १२)" data-en="Rights of Members (Rule 12)">सभासदांचे अधिकार (नियम १२)</span>
-            </h3>
-            <ul class="space-y-2.5 text-sm text-slate-700">
-              <li class="flex items-start gap-2.5"><span class="text-navy-800 font-bold">✓</span><span data-mr="संस्थेच्या उपक्रमांमध्ये सहभागी होण्याचा अधिकार." data-en="Right to participate in all organizational programs.">संस्थेच्या उपक्रमांमध्ये सहभागी होण्याचा अधिकार.</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-navy-800 font-bold">✓</span><span data-mr="संस्थेच्या कामकाजाबाबत माहिती मिळविण्याचा अधिकार." data-en="Right to seek information about operations.">संस्थेच्या कामकाजाबाबत माहिती मिळविण्याचा अधिकार.</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-navy-800 font-bold">✓</span><span data-mr="सर्वसाधारण सभेत मत मांडण्याचा अधिकार." data-en="Right to express views in the General Body Meeting.">सर्वसाधारण सभेत मत मांडण्याचा अधिकार.</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-navy-800 font-bold">✓</span><span data-mr="नियमानुसार मतदानाचा व निवडणूक लढविण्याचा अधिकार." data-en="Right to vote and contest elections as per eligibility.">नियमानुसार मतदानाचा व निवडणूक लढविण्याचा अधिकार.</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-navy-800 font-bold">✓</span><span data-mr="संस्थेच्या आर्थिक अहवालाची माहिती मागण्याचा अधिकार." data-en="Right to request the annual financial report.">संस्थेच्या आर्थिक अहवालाची माहिती मागण्याचा अधिकार.</span></li>
-            </ul>
-          </div>
-
-          <div class="p-6 sm:p-7 rounded-2xl bg-saffron-50/70 border border-saffron-100">
-            <h3 class="text-lg font-bold text-navy-900 mb-4 flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-saffron-600"></span>
-              <span data-mr="सभासदांची कर्तव्ये (नियम १३)" data-en="Duties of Members (Rule 13)">सभासदांची कर्तव्ये (नियम १३)</span>
-            </h3>
-            <ul class="space-y-2.5 text-sm text-slate-700">
-              <li class="flex items-start gap-2.5"><span class="text-saffron-600 font-bold">✓</span><span data-mr="संस्थेच्या नियमांचे व घटनेचे काटेकोर पालन करणे." data-en="Follow the constitution and bye-laws faithfully.">संस्थेच्या नियमांचे व घटनेचे काटेकोर पालन करणे.</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-saffron-600 font-bold">✓</span><span data-mr="संस्थेच्या प्रतिष्ठेला बाधा येईल असे कृत्य न करणे." data-en="Refrain from actions harming the organization's reputation.">संस्थेच्या प्रतिष्ठेला बाधा येईल असे कृत्य न करणे.</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-saffron-600 font-bold">✓</span><span data-mr="ठरलेले सभासद शुल्क वेळेवर भरणे." data-en="Pay prescribed membership fees on time.">ठरलेले सभासद शुल्क वेळेवर भरणे.</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-saffron-600 font-bold">✓</span><span data-mr="संस्थेच्या उपक्रमांना सक्रिय सहकार्य करणे." data-en="Actively cooperate in all community initiatives.">संस्थेच्या उपक्रमांना सक्रिय सहकार्य करणे.</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-saffron-600 font-bold">✓</span><span data-mr="संस्थेची मालमत्ता व आर्थिक साधनांचे संरक्षण करणे." data-en="Protect the assets and funds of the organization.">संस्थेची मालमत्ता व आर्थिक साधनांचे संरक्षण करणे.</span></li>
-            </ul>
-          </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 text-center">
+          <p class="text-2xl font-extrabold text-indgreen-600">४३</p>
+          <p class="text-xs text-slate-600 mt-1" data-mr="संविधानात्मक नियम" data-en="Rules">संविधानात्मक नियम</p>
         </div>
-
-        <div class="text-center">
-          <button
-            type="button"
-            onclick="openMembershipModal()"
-            class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-semibold shadow-md transition cursor-pointer"
-          >
-            <span data-mr="ऑनलाइन सभासदत्व नोंदणी अर्ज भरा" data-en="Open Membership Application Form">ऑनलाइन सभासदत्व नोंदणी अर्ज भरा</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
-          </button>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 text-center">
+          <p class="text-2xl font-extrabold text-navy-800">३ वर्षे</p>
+          <p class="text-xs text-slate-600 mt-1" data-mr="कार्यकारिणी कार्यकाळ" data-en="Committee Tenure">कार्यकारिणी कार्यकाळ</p>
         </div>
       </div>
     </section>
 
-    <!-- 6. EXECUTIVE COMMITTEE STRUCTURE -->
-    <section id="committee" class="py-16 md:py-20 bg-cream border-t border-slate-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <p class="text-xs font-bold uppercase tracking-widest text-saffron-600 mb-2" data-mr="प्रकरण ४ व ५ • नियम १५ ते २३" data-en="Chapters 4 & 5 • Rules 15 to 23">प्रकरण ४ व ५ • नियम १५ ते २३</p>
-          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 mb-3" data-mr="कार्यकारिणी रचना (३ वर्षांचा कार्यकाळ)" data-en="Executive Committee Structure (3-Year Tenure)">कार्यकारिणी रचना (३ वर्षांचा कार्यकाळ)</h2>
-          <p class="text-sm sm:text-base text-slate-600" data-mr="लोकशाही पद्धतीने निवडली जाणारी कार्यकारिणी व प्रत्येक पदाची स्पष्ट जबाबदारी." data-en="Democratically elected committee with clearly defined roles and responsibilities.">लोकशाही पद्धतीने निवडली जाणारी कार्यकारिणी व प्रत्येक पदाची स्पष्ट जबाबदारी.</p>
+    <!-- ==================== TAB 2: PROJECTS & PHOTOS ==================== -->
+    <section id="page-gallery" class="page-view space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-navy-900" data-mr="प्रकल्प व छायाचित्रे" data-en="Projects & Photo Gallery">प्रकल्प व छायाचित्रे</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1" data-mr="नाशिक जिल्ह्यात राबवलेले प्रमुख उपक्रम, शिबिरे व कार्यक्रम." data-en="Key drives, camps, and events organized across Nashik district.">नाशिक जिल्ह्यात राबवलेले प्रमुख उपक्रम, शिबिरे व कार्यक्रम.</p>
         </div>
+        <span class="px-3 py-1 rounded-full bg-saffron-50 text-saffron-600 text-xs font-bold self-start sm:self-auto">Gallery</span>
+      </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
-          <div class="p-5 rounded-2xl bg-white border-t-4 border-navy-800 shadow-sm">
-            <div class="flex justify-between items-center mb-2">
-              <h3 class="font-bold text-lg text-navy-900" data-mr="अध्यक्ष" data-en="President">अध्यक्ष</h3>
-              <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-navy-50 text-navy-800">१</span>
-            </div>
-            <p class="text-xs text-slate-600" data-mr="बैठकांचे अध्यक्षस्थान, कामकाजावर देखरेख, मार्गदर्शन व निर्णायक मत." data-en="Chairs meetings, oversees operations, provides guidance & casting vote.">बैठकांचे अध्यक्षस्थान, कामकाजावर देखरेख, मार्गदर्शन व निर्णायक मत.</p>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-white border-t-4 border-navy-700 shadow-sm">
-            <div class="flex justify-between items-center mb-2">
-              <h3 class="font-bold text-lg text-navy-900" data-mr="उपाध्यक्ष" data-en="Vice President">उपाध्यक्ष</h3>
-              <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-navy-50 text-navy-800">१</span>
-            </div>
-            <p class="text-xs text-slate-600" data-mr="अध्यक्षांना सहकार्य व त्यांच्या अनुपस्थितीत कार्यभार सांभाळणे." data-en="Assists the President and acts in their absence.">अध्यक्षांना सहकार्य व त्यांच्या अनुपस्थितीत कार्यभार सांभाळणे.</p>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-white border-t-4 border-saffron-500 shadow-sm">
-            <div class="flex justify-between items-center mb-2">
-              <h3 class="font-bold text-lg text-navy-900" data-mr="सचिव" data-en="Secretary">सचिव</h3>
-              <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-saffron-50 text-saffron-700">१</span>
-            </div>
-            <p class="text-xs text-slate-600" data-mr="दैनंदिन कामकाज, बैठकांचे इतिवृत्त, पत्रव्यवहार व वार्षिक अहवाल." data-en="Daily operations, meeting minutes, correspondence & annual report.">दैनंदिन कामकाज, बैठकांचे इतिवृत्त, पत्रव्यवहार व वार्षिक अहवाल.</p>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-white border-t-4 border-saffron-500 shadow-sm">
-            <div class="flex justify-between items-center mb-2">
-              <h3 class="font-bold text-lg text-navy-900" data-mr="सहसचिव" data-en="Joint Secretary">सहसचिव</h3>
-              <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-saffron-50 text-saffron-700">१</span>
-            </div>
-            <p class="text-xs text-slate-600" data-mr="सचिवांना सहकार्य व त्यांच्या अनुपस्थितीत जबाबदारी पार पाडणे." data-en="Supports the Secretary and performs duties in their absence.">सचिवांना सहकार्य व त्यांच्या अनुपस्थितीत जबाबदारी पार पाडणे.</p>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-white border-t-4 border-navy-800 shadow-sm">
-            <div class="flex justify-between items-center mb-2">
-              <h3 class="font-bold text-lg text-navy-900" data-mr="खजिनदार" data-en="Treasurer">खजिनदार</h3>
-              <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-navy-50 text-navy-800">१</span>
-            </div>
-            <p class="text-xs text-slate-600" data-mr="आर्थिक व्यवहार, जमा-खर्च नोंद, पावत्या जतन व संयुक्त बँक स्वाक्षरी." data-en="Financial records, receipts, vouchers & joint bank signatory.">आर्थिक व्यवहार, जमा-खर्च नोंद, पावत्या जतन व संयुक्त बँक स्वाक्षरी.</p>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-white border-t-4 border-navy-700 shadow-sm">
-            <div class="flex justify-between items-center mb-2">
-              <h3 class="font-bold text-lg text-navy-900" data-mr="सहखजिनदार" data-en="Joint Treasurer">सहखजिनदार</h3>
-              <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-navy-50 text-navy-800">१</span>
-            </div>
-            <p class="text-xs text-slate-600" data-mr="खजिनदारांना आर्थिक व्यवहार व हिशोब नोंदी ठेवण्यात सहकार्य." data-en="Assists the Treasurer in bookkeeping and financial duties.">खजिनदारांना आर्थिक व्यवहार व हिशोब नोंदी ठेवण्यात सहकार्य.</p>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-white border-t-4 border-saffron-500 shadow-sm">
-            <div class="flex justify-between items-center mb-2">
-              <h3 class="font-bold text-lg text-navy-900" data-mr="प्रसिद्धीप्रमुख" data-en="Publicity Head">प्रसिद्धीप्रमुख</h3>
-              <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-saffron-50 text-saffron-700">१</span>
-            </div>
-            <p class="text-xs text-slate-600" data-mr="उपक्रमांची प्रसिद्धी व समाजमाध्यमांवर अधिकृत माहिती प्रसारित करणे." data-en="Publicizes initiatives and manages official social media updates.">उपक्रमांची प्रसिद्धी व समाजमाध्यमांवर अधिकृत माहिती प्रसारित करणे.</p>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-white border-t-4 border-saffron-500 shadow-sm">
-            <div class="flex justify-between items-center mb-2">
-              <h3 class="font-bold text-lg text-navy-900" data-mr="संपर्कप्रमुख" data-en="Outreach Head">संपर्कप्रमुख</h3>
-              <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-saffron-50 text-saffron-700">१</span>
-            </div>
-            <p class="text-xs text-slate-600" data-mr="इतर संस्थांशी समन्वय तसेच नागरिक व सभासदांशी संपर्क साधणे." data-en="Coordinates with partner groups, citizens, and members.">इतर संस्थांशी समन्वय तसेच नागरिक व सभासदांशी संपर्क साधणे.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+          <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover" alt="Project 1" />
+          <div class="p-4">
+            <h3 class="font-bold text-navy-900 text-sm">शैक्षणिक साहित्य वाटप व शिष्यवृत्ती</h3>
+            <p class="text-xs text-slate-500 mt-1">गरजू विद्यार्थ्यांसाठी वह्या, पुस्तके व मार्गदर्शन शिबिर.</p>
           </div>
         </div>
-
-        <div class="p-6 rounded-2xl bg-navy-900 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div>
-            <p class="text-xs font-semibold text-saffron-100 uppercase tracking-wider mb-1" data-mr="कार्यकारिणी सदस्य व सामाजिक समावेशकता (नियम १५)" data-en="Executive Members & Social Inclusivity (Rule 15)">कार्यकारिणी सदस्य व सामाजिक समावेशकता (नियम १५)</p>
-            <p class="text-sm sm:text-base text-slate-100" data-mr="आवश्यकतेनुसार कार्यकारिणी सदस्य नेमले जातील. इतर जाती व सामाजिक घटकांतील किमान ३ सदस्यांना कार्यकारिणीत प्रतिनिधित्व देण्याची संस्थेची बांधिलकी आहे." data-en="Additional Executive Members are appointed as needed, with a commitment to ensure representation of at least 3 members from diverse social sections.">आवश्यकतेनुसार कार्यकारिणी सदस्य नेमले जातील. इतर जाती व सामाजिक घटकांतील किमान ३ सदस्यांना कार्यकारिणीत प्रतिनिधित्व देण्याची संस्थेची बांधिलकी आहे.</p>
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+          <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover" alt="Project 2" />
+          <div class="p-4">
+            <h3 class="font-bold text-navy-900 text-sm">रक्तदान व आरोग्य तपासणी शिबिर</h3>
+            <p class="text-xs text-slate-500 mt-1">मोफत आरोग्य तपासणी व रक्तदान जनजागृती मोहीम.</p>
           </div>
-          <span class="shrink-0 px-4 py-2 rounded-xl bg-saffron-500/20 border border-saffron-500/40 text-saffron-100 text-xs font-bold">
-            <span data-mr="किमान ३ समावेशक सदस्य" data-en="Min. 3 Inclusive Members">किमान ३ समावेशक सदस्य</span>
-          </span>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+          <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover" alt="Project 3" />
+          <div class="p-4">
+            <h3 class="font-bold text-navy-900 text-sm">वृक्षारोपण व स्वच्छता अभियान</h3>
+            <p class="text-xs text-slate-500 mt-1">पर्यावरण संवर्धन व हरित नाशिक उपक्रम.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+          <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=80" class="w-full h-48 object-cover" alt="Project 4" />
+          <div class="p-4">
+            <h3 class="font-bold text-navy-900 text-sm">ग्रामीण व शहरी क्रीडा स्पर्धा</h3>
+            <p class="text-xs text-slate-500 mt-1">क्रिकेट, कबड्डी, खो-खो व युवा खेळाडू सन्मान.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. CONSTITUTION & BYE-LAWS EXPLORER (12 Chapters / 43 Rules) -->
-    <section id="bylaws" class="py-16 md:py-20 bg-white border-t border-slate-100">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-8">
-          <p class="text-xs font-bold uppercase tracking-widest text-saffron-600 mb-2" data-mr="संविधान व नियमावली" data-en="Constitution & Bye-Laws">संविधान व नियमावली</p>
-          <h2 class="text-2xl sm:text-3xl font-bold text-navy-900 mb-3" data-mr="१२ प्रकरणे व ४३ नियम (सारांश)" data-en="12 Chapters & 43 Rules Explorer">१२ प्रकरणे व ४३ नियम (सारांश)</h2>
-          <p class="text-sm sm:text-base text-slate-600" data-mr="कोणतेही प्रकरण किंवा नियम शोधण्यासाठी खालील शोध बॉक्स वापरा." data-en="Search or expand any chapter below to view key provisions.">कोणतेही प्रकरण किंवा नियम शोधण्यासाठी खालील शोध बॉक्स वापरा.</p>
+    <!-- ==================== TAB 3: OBJECTIVES ==================== -->
+    <section id="page-objectives" class="page-view space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200">
+        <h2 class="text-xl font-bold text-navy-900 mb-1" data-mr="संस्थेची चार प्रमुख उद्दिष्टे (नियम ५ ते ८)" data-en="Four Core Objectives (Rules 5 to 8)">संस्थेची चार प्रमुख उद्दिष्टे (नियम ५ ते ८)</h2>
+        <p class="text-xs sm:text-sm text-slate-500" data-mr="प्रत्येक क्षेत्रातील उद्दिष्टे पाहण्यासाठी खालील बटणांवर क्लिक करा." data-en="Click any pillar below to view its detailed objectives.">प्रत्येक क्षेत्रातील उद्दिष्टे पाहण्यासाठी खालील बटणांवर क्लिक करा.</p>
+
+        <div class="flex flex-wrap gap-2 mt-5">
+          <button type="button" onclick="renderObj('edu')" class="obj-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy-800 text-white cursor-pointer" data-obj="edu">१. शैक्षणिक</button>
+          <button type="button" onclick="renderObj('soc')" class="obj-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 cursor-pointer" data-obj="soc">२. सामाजिक</button>
+          <button type="button" onclick="renderObj('cul')" class="obj-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 cursor-pointer" data-obj="cul">३. सांस्कृतिक</button>
+          <button type="button" onclick="renderObj('spo')" class="obj-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 cursor-pointer" data-obj="spo">४. क्रीडा</button>
         </div>
 
-        <div class="relative mb-6">
-          <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-          </svg>
-          <input
-            id="bylawSearch"
-            type="text"
-            placeholder="प्रकरण किंवा विषय शोधा (उदा. बँक खाते, निवडणूक, कोरम, विसर्जन)..."
-            class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-cream text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500 focus:border-saffron-500"
-          />
-        </div>
-
-        <div id="accordionContainer" class="space-y-3"></div>
+        <div id="objBox" class="mt-6"></div>
       </div>
     </section>
 
-    <!-- 8. TRANSPARENCY & FINANCIAL GOVERNANCE STRIP -->
-    <section class="py-12 bg-navy-800 text-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center sm:text-left">
-          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
-            <p class="text-xs text-saffron-100 font-semibold mb-1" data-mr="नियम ३१ • आर्थिक वर्ष" data-en="Rule 31 • Financial Year">नियम ३१ • आर्थिक वर्ष</p>
-            <p class="text-lg font-bold" data-mr="१ एप्रिल ते ३१ मार्च" data-en="1 April – 31 March">१ एप्रिल ते ३१ मार्च</p>
-            <p class="text-xs text-slate-300 mt-1" data-mr="प्रत्येक खर्चाची अधिकृत पावती व व्हाउचर." data-en="Official bill/voucher for every expense.">प्रत्येक खर्चाची अधिकृत पावती व व्हाउचर.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
-            <p class="text-xs text-saffron-100 font-semibold mb-1" data-mr="नियम ३० • बँक खाते" data-en="Rule 30 • Bank Account">नियम ३० • बँक खाते</p>
-            <p class="text-lg font-bold" data-mr="संयुक्त स्वाक्षरीने व्यवहार" data-en="Joint Signatories">संयुक्त स्वाक्षरीने व्यवहार</p>
-            <p class="text-xs text-slate-300 mt-1" data-mr="अध्यक्ष, सचिव व खजिनदार यांपैकी दोघांच्या स्वाक्षरीने." data-en="Any 2 of President, Secretary, or Treasurer.">अध्यक्ष, सचिव व खजिनदार यांपैकी दोघांच्या स्वाक्षरीने.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
-            <p class="text-xs text-saffron-100 font-semibold mb-1" data-mr="नियम ३१ • लेखापरीक्षण" data-en="Rule 31 • Annual Audit">नियम ३१ • लेखापरीक्षण</p>
-            <p class="text-lg font-bold" data-mr="वार्षिक ऑडिट बंधनकारक" data-en="Qualified Auditor">वार्षिक ऑडिट बंधनकारक</p>
-            <p class="text-xs text-slate-300 mt-1" data-mr="पात्र लेखापरीक्षकाकडून दरवर्षी तपासणी." data-en="Audited annually by a qualified auditor.">पात्र लेखापरीक्षकाकडून दरवर्षी तपासणी.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
-            <p class="text-xs text-saffron-100 font-semibold mb-1" data-mr="नियम ३५ • हितसंबंध संघर्ष" data-en="Rule 35 • Conflict of Interest">नियम ३५ • हितसंबंध संघर्ष</p>
-            <p class="text-lg font-bold" data-mr="पूर्णपणे पारदर्शक निर्णय" data-en="Strict Disclosure">पूर्णपणे पारदर्शक निर्णय</p>
-            <p class="text-xs text-slate-300 mt-1" data-mr="वैयक्तिक हितसंबंध असल्यास मतदानापासून अलिप्त राहणे." data-en="Abstain from voting if personal interest exists.">वैयक्तिक हितसंबंध असल्यास मतदानापासून अलिप्त राहणे.</p>
-          </div>
+    <!-- ==================== TAB 4: STRUCTURE, LEGAL & PDFS ==================== -->
+    <section id="page-legal" class="page-view space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-navy-900" data-mr="संघटना रचना व कायदेशीर माहिती" data-en="Organization Structure & Legal Information">संघटना रचना व कायदेशीर माहिती</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1" data-mr="कार्यकारिणी, नोंदणी कायदे, १२ प्रकरणे, ४३ नियम आणि अधिकृत कागदपत्रे." data-en="Committee structure, applicable acts, 12 chapters, 43 rules & official documents.">कार्यकारिणी, नोंदणी कायदे, १२ प्रकरणे, ४३ नियम आणि अधिकृत कागदपत्रे.</p>
+        </div>
+        <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs sm:text-sm font-bold shrink-0 cursor-pointer">
+          <span data-mr="🖨️ प्रिंट / PDF सेव्ह करा" data-en="🖨️ Print / Save PDF">🖨️ प्रिंट / PDF सेव्ह करा</span>
+        </button>
+      </div>
+
+      <!-- Legal Status Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-slate-200">
+          <p class="text-xs font-bold text-saffron-600 uppercase">कायदेशीर नोंदणी</p>
+          <p class="text-sm font-bold text-navy-900 mt-1">Societies Registration Act, 1860 व Maharashtra Public Trusts Act, 1950</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200">
+          <p class="text-xs font-bold text-indgreen-600 uppercase">आर्थिक वर्ष व ऑडिट</p>
+          <p class="text-sm font-bold text-navy-900 mt-1">१ एप्रिल ते ३१ मार्च • वार्षिक लेखापरीक्षण व संयुक्त बँक खाते</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200">
+          <p class="text-xs font-bold text-navy-800 uppercase">कार्यक्षेत्र व स्वरूप</p>
+          <p class="text-sm font-bold text-navy-900 mt-1">नाशिक जिल्हा, महाराष्ट्र • धर्मनिरपेक्ष, सेवाभावी व ना-नफा संस्था</p>
         </div>
       </div>
+
+      <!-- Committee Structure -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200">
+        <h3 class="text-lg font-bold text-navy-900 mb-4" data-mr="कार्यकारिणी रचना (३ वर्षांचा कार्यकाळ)" data-en="Executive Committee Structure (3-Year Tenure)">कार्यकारिणी रचना (३ वर्षांचा कार्यकाळ)</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900 block">अध्यक्ष (१)</strong>मार्गदर्शन व अध्यक्षस्थान</div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900 block">उपाध्यक्ष (१)</strong>अध्यक्षांना सहकार्य</div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900 block">सचिव (१)</strong>दैनंदिन कामकाज व अहवाल</div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900 block">सहसचिव (१)</strong>सचिवांना सहकार्य</div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900 block">खजिनदार (१)</strong>जमा-खर्च व बँक स्वाक्षरी</div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900 block">सहखजिनदार (१)</strong>हिशोब नोंदीत सहकार्य</div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900 block">प्रसिद्धीप्रमुख (१)</strong>प्रसिद्धी व समाजमाध्यमे</div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong class="text-navy-900 block">संपर्कप्रमुख (१)</strong>संस्था व नागरिक समन्वय</div>
+        </div>
+        <p class="text-xs text-slate-600 mt-4 bg-amber-50 border border-amber-200 rounded-lg p-3">
+          <strong>समावेशकता नियम (नियम १५):</strong> इतर जाती व सामाजिक घटकांतील किमान ३ सदस्यांना कार्यकारिणीत प्रतिनिधित्व देण्याची संस्थेची बांधिलकी आहे.
+        </p>
+      </div>
+
+      <!-- 12 Chapters / 43 Rules Summary Table -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200">
+        <h3 class="text-lg font-bold text-navy-900 mb-4" data-mr="संविधान व नियमावली (१२ प्रकरणे / ४३ नियम)" data-en="Constitution & Bye-Laws (12 Chapters / 43 Rules)">संविधान व नियमावली (१२ प्रकरणे / ४३ नियम)</h3>
+        <div class="divide-y divide-slate-200 text-xs sm:text-sm" id="chaptersList"></div>
+      </div>
     </section>
+
   </main>
 
-  <!-- 9. FOOTER & CONTACT -->
-  <footer id="contact" class="bg-navy-900 text-slate-300 pt-14 pb-8 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
-        <div>
-          <h3 class="text-lg font-bold text-white mb-3" data-mr="शैक्षणिक, सामाजिक, सांस्कृतिक व क्रीडा बहुउद्देशीय संस्था" data-en="Educational, Social, Cultural & Sports Multipurpose Org">शैक्षणिक, सामाजिक, सांस्कृतिक व क्रीडा बहुउद्देशीय संस्था</h3>
-          <p class="text-sm leading-relaxed text-slate-400" data-mr="धर्मनिरपेक्ष, सेवाभावी व ना-नफा तत्त्वावर कार्यरत. संस्थेचे नाव, ध्येय, उद्दिष्टे व प्रतिष्ठा यांचे संरक्षण करणे ही प्रत्येक सभासदाची सामूहिक जबाबदारी आहे." data-en="Working on secular, charitable, and non-profit principles. Protecting the name, vision, and dignity of the organization is every member's shared duty.">धर्मनिरपेक्ष, सेवाभावी व ना-नफा तत्त्वावर कार्यरत. संस्थेचे नाव, ध्येय, उद्दिष्टे व प्रतिष्ठा यांचे संरक्षण करणे ही प्रत्येक सभासदाची सामूहिक जबाबदारी आहे.</p>
-        </div>
-
-        <div>
-          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3" data-mr="महत्त्वाचे दुवे" data-en="Quick Links">महत्त्वाचे दुवे</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="#about" class="hover:text-saffron-100 transition" data-mr="संस्थेचे स्वरूप" data-en="About the Organization">संस्थेचे स्वरूप</a></li>
-            <li><a href="#objectives" class="hover:text-saffron-100 transition" data-mr="चार प्रमुख उद्दिष्टे" data-en="Four Core Pillars">चार प्रमुख उद्दिष्टे</a></li>
-            <li><a href="#membership" class="hover:text-saffron-100 transition" data-mr="सभासदत्वाचे प्रकार व नियम" data-en="Membership Types & Rules">सभासदत्वाचे प्रकार व नियम</a></li>
-            <li><a href="#committee" class="hover:text-saffron-100 transition" data-mr="कार्यकारिणी रचना" data-en="Executive Committee">कार्यकारिणी रचना</a></li>
-            <li><a href="#bylaws" class="hover:text-saffron-100 transition" data-mr="संविधान व नियमावली" data-en="Constitution & Bye-Laws">संविधान व नियमावली</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3" data-mr="नोंदणीकृत कार्यालय व संपर्क" data-en="Registered Office & Contact">नोंदणीकृत कार्यालय व संपर्क</h4>
-          <ul class="space-y-2.5 text-sm">
-            <li class="flex items-start gap-2.5">
-              <span class="text-saffron-500">📍</span>
-              <span data-mr="मु. ____, ता. ____, जि. नाशिक, महाराष्ट्र." data-en="At ____, Tal. ____, Dist. Nashik, Maharashtra.">मु. ____, ता. ____, जि. नाशिक, महाराष्ट्र.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-saffron-500">✉️</span>
-              <span>contact@sanstha-nashik.org (नोंदणीनंतर अद्ययावत करावे)</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-saffron-500">⚖️</span>
-              <span class="text-xs text-slate-400">Societies Registration Act, 1860 व Maharashtra Public Trusts Act, 1950 अंतर्गत कार्यरत.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-        <p>© 2026 शैक्षणिक, सामाजिक, सांस्कृतिक व क्रीडा बहुउद्देशीय संस्था, नाशिक.</p>
-        <p data-mr="संविधान व नियमावलीनुसार निर्मित अधिकृत संकेतस्थळ" data-en="Official Website based on Constitution & Bye-Laws">संविधान व नियमावलीनुसार निर्मित अधिकृत संकेतस्थळ</p>
-      </div>
+  <!-- FOOTER -->
+  <footer class="bg-navy-900 text-slate-300 mt-12">
+    <div class="tricolor-bar w-full"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p>© 2026 शैक्षणिक, सामाजिक, सांस्कृतिक व क्रीडा बहुउद्देशीय संस्था, नाशिक, महाराष्ट्र.</p>
+      <p>Societies Registration Act, 1860 • Maharashtra Public Trusts Act, 1950</p>
     </div>
   </footer>
 
-  <!-- MEMBERSHIP APPLICATION MODAL -->
-  <div id="membershipModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-900/70 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative fade-in">
-      <button
-        type="button"
-        onclick="closeMembershipModal()"
-        class="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition cursor-pointer"
-        aria-label="Close modal"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+  <!-- MEMBERSHIP MODAL + INSTANT CERTIFICATE -->
+  <div id="membershipModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-900/75 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 relative">
+      <button type="button" onclick="closeMembershipModal()" class="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:bg-slate-100 cursor-pointer" aria-label="Close">✕</button>
 
-      <h3 class="text-xl font-bold text-navy-900 mb-1" data-mr="सभासदत्व नोंदणी अर्ज" data-en="Membership Application Form">सभासदत्व नोंदणी अर्ज</h3>
-      <p class="text-xs text-slate-500 mb-5" data-mr="पात्रता: १८ वर्षे पूर्ण भारतीय नागरिक (नियम ९)" data-en="Eligibility: Indian citizen aged 18+ (Rule 9)">पात्रता: १८ वर्षे पूर्ण भारतीय नागरिक (नियम ९)</p>
+      <h3 class="text-lg font-bold text-navy-900 mb-1" data-mr="सभासदत्व नोंदणी अर्ज" data-en="Membership Application Form">सभासदत्व नोंदणी अर्ज</h3>
+      <p class="text-xs text-slate-500 mb-4" data-mr="पात्रता: १८ वर्षे पूर्ण भारतीय नागरिक (नियम ९)" data-en="Eligibility: Indian citizen aged 18+ (Rule 9)">पात्रता: १८ वर्षे पूर्ण भारतीय नागरिक (नियम ९)</p>
 
-      <form id="membershipForm" class="space-y-4">
+      <form id="membershipForm" class="space-y-3.5">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1" data-mr="पूर्ण नाव *" data-en="Full Name *">पूर्ण नाव *</label>
-          <input type="text" id="mName" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500" placeholder="उदा. राजेश पाटील" />
+          <label class="block text-xs font-semibold text-slate-700 mb-1">पूर्ण नाव *</label>
+          <input type="text" id="mName" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" placeholder="उदा. राजेश पाटील" />
         </div>
-
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" data-mr="वय (किमान १८) *" data-en="Age (Min 18) *">वय (किमान १८) *</label>
-            <input type="number" id="mAge" min="18" max="120" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500" placeholder="25" />
+            <label class="block text-xs font-semibold text-slate-700 mb-1">वय (किमान १८) *</label>
+            <input type="number" id="mAge" min="18" max="120" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" placeholder="25" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1" data-mr="मोबाईल क्रमांक *" data-en="Phone Number *">मोबाईल क्रमांक *</label>
-            <input type="tel" id="mPhone" required pattern="[0-9]{10}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500" placeholder="98XXXXXXXX" />
+            <label class="block text-xs font-semibold text-slate-700 mb-1">मोबाईल क्रमांक *</label>
+            <input type="tel" id="mPhone" required pattern="[0-9]{10}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" placeholder="98XXXXXXXX" />
           </div>
         </div>
-
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1" data-mr="ईमेल (ऐच्छिक)" data-en="Email (Optional)">ईमेल (ऐच्छिक)</label>
-          <input type="email" id="mEmail" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500" placeholder="name@example.com" />
+          <label class="block text-xs font-semibold text-slate-700 mb-1">ईमेल (ऐच्छिक)</label>
+          <input type="email" id="mEmail" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" placeholder="name@example.com" />
         </div>
-
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1" data-mr="सभासदत्वाचा प्रकार *" data-en="Membership Type *">सभासदत्वाचा प्रकार *</label>
-          <select id="mType" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-saffron-500">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">सभासदत्वाचा प्रकार *</label>
+          <select id="mType" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
             <option value="सर्वसाधारण सभासद">सर्वसाधारण सभासद (General Member)</option>
             <option value="वार्षिक सभासद">वार्षिक सभासद (Annual Member)</option>
             <option value="आजीवन सभासद">आजीवन सभासद (Life Member)</option>
             <option value="देणगीदार सभासद">देणगीदार सभासद (Donor Member)</option>
           </select>
         </div>
-
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1" data-mr="पत्ता / तालुका (नाशिक जिल्हा) *" data-en="Address / Taluka *">पत्ता / तालुका (नाशिक जिल्हा) *</label>
-          <textarea id="mAddress" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500" placeholder="मु. पो., ता., जि. नाशिक"></textarea>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">पत्ता / तालुका *</label>
+          <textarea id="mAddress" rows="2" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" placeholder="मु. पो., ता., जि. नाशिक"></textarea>
         </div>
-
-        <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
-          <input type="checkbox" required class="mt-0.5 accent-saffron-600" />
-          <span data-mr="मला संस्थेच्या उद्दिष्टांवर विश्वास असून मी घटनेतील नियमांचे पालन करण्यास सहमत आहे." data-en="I believe in the organization's objectives and agree to abide by the bye-laws.">मला संस्थेच्या उद्दिष्टांवर विश्वास असून मी घटनेतील नियमांचे पालन करण्यास सहमत आहे.</span>
-        </label>
-
-        <button type="submit" class="w-full py-3 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white font-semibold text-sm shadow-md transition cursor-pointer">
-          <span data-mr="अर्ज सबमिट करा" data-en="Submit Application">अर्ज सबमिट करा</span>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-saffron-500 hover:bg-saffron-600 text-white font-bold text-sm cursor-pointer">
+          अर्ज सबमिट करा
         </button>
       </form>
 
-      <!-- Instant Confirmation State -->
-      <div id="membershipSuccess" class="hidden text-center py-6">
-        <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
+      <!-- Instant Confirmation + Certificate Download -->
+      <div id="membershipSuccess" class="hidden text-center py-4 space-y-4">
+        <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold">✓</div>
+        <div>
+          <h4 class="text-base font-bold text-navy-900">धन्यवाद! तुमचा अर्ज प्राप्त झाला आहे.</h4>
+          <p class="text-xs text-slate-600 mt-1" id="successDetails"></p>
         </div>
-        <h4 class="text-lg font-bold text-navy-900 mb-2">धन्यवाद! तुमचा अर्ज प्राप्त झाला आहे.</h4>
-        <p class="text-sm text-slate-600 mb-5" id="successDetails"></p>
-        <button type="button" onclick="closeMembershipModal()" class="px-6 py-2.5 rounded-xl bg-navy-800 text-white text-sm font-semibold hover:bg-navy-900 transition cursor-pointer">
-          बंद करा
-        </button>
+        <div class="flex flex-col sm:flex-row gap-2 justify-center">
+          <button type="button" onclick="downloadCertificate()" class="px-5 py-2.5 rounded-lg bg-indgreen-600 hover:bg-indgreen-700 text-white text-xs font-bold cursor-pointer">
+            📄 प्रमाणपत्र डाउनलोड करा (Certificate)
+          </button>
+          <button type="button" onclick="closeMembershipModal()" class="px-5 py-2.5 rounded-lg bg-navy-800 text-white text-xs font-semibold cursor-pointer">
+            बंद करा
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- JAVASCRIPT -->
   <script>
-    // ---- DATA: 4 Core Pillars ----
-    const objectivesData = {
-      edu: {
-        badgeMr: 'नियम ५ • शैक्षणिक उद्दिष्टे',
-        badgeEn: 'Rule 5 • Educational Objectives',
-        titleMr: 'शिक्षण, कौशल्य विकास व डिजिटल साक्षरता',
-        titleEn: 'Education, Skill Development & Digital Literacy',
-        items: [
-          'गरीब व गरजू विद्यार्थ्यांना शैक्षणिक मदत करणे.',
-          'विद्यार्थ्यांना शालेय साहित्य, वह्या, पुस्तके व शैक्षणिक साहित्य वाटप करणे.',
-          'गुणवंत व आर्थिकदृष्ट्या दुर्बल विद्यार्थ्यांना शिष्यवृत्ती देणे.',
-          'स्पर्धा परीक्षा मार्गदर्शन केंद्र सुरू करणे.',
-          'करिअर मार्गदर्शन व रोजगार मेळावे आयोजित करणे.',
-          'संगणक प्रशिक्षण व डिजिटल साक्षरता उपक्रम राबविणे.',
-          'वाचनालय, अभ्यासिका व ग्रंथालय सुरू करणे.',
-          'महिलांसाठी व युवकांसाठी कौशल्य विकास प्रशिक्षण आयोजित करणे.',
-          'शैक्षणिक जनजागृती व प्रौढ शिक्षणाचे कार्यक्रम राबविणे.'
-        ]
-      },
-      soc: {
-        badgeMr: 'नियम ६ • सामाजिक उद्दिष्टे',
-        badgeEn: 'Rule 6 • Social Objectives',
-        titleMr: 'समाजकल्याण, आरोग्य, पर्यावरण व संविधान जागृती',
-        titleEn: 'Social Welfare, Health, Environment & Civic Awareness',
-        items: [
-          'समाजातील गरीब, गरजू, अनाथ व वंचित घटकांना मदत करणे.',
-          'रक्तदान शिबिरे व आरोग्य तपासणी शिबिरे आयोजित करणे.',
-          'पर्यावरण संवर्धन, वृक्षारोपण व स्वच्छता अभियान राबविणे.',
-          'महिला सक्षमीकरण व बालकल्याणासाठी कार्य करणे.',
-          'व्यसनमुक्ती व सामाजिक जनजागृती अभियान राबविणे.',
-          'नैसर्गिक आपत्ती व आपत्कालीन परिस्थितीत मदत करणे.',
-          'ज्येष्ठ नागरिकांसाठी विविध कल्याणकारी उपक्रम राबविणे.',
-          'संविधान, लोकशाही, समता, बंधुता व सामाजिक न्याय याबाबत जनजागृती करणे.',
-          'समाजातील विविध घटकांमध्ये एकता व सलोखा निर्माण करणे.'
-        ]
-      },
-      cul: {
-        badgeMr: 'नियम ७ • सांस्कृतिक उद्दिष्टे',
-        badgeEn: 'Rule 7 • Cultural Objectives',
-        titleMr: 'भारतीय कला, संस्कृती, परंपरा व युवा कलागुण',
-        titleEn: 'Indian Art, Culture, Heritage & Youth Talent',
-        items: [
-          'भारतीय कला, संस्कृती व परंपरांचे संवर्धन करणे.',
-          'सांस्कृतिक कार्यक्रम, व्याख्याने व प्रबोधनात्मक कार्यक्रम आयोजित करणे.',
-          'महापुरुषांच्या जयंती व स्मृतिदिनानिमित्त कार्यक्रम घेणे.',
-          'नृत्य, गायन, नाट्य व इतर कलांना प्रोत्साहन देणे.',
-          'युवकांमधील कलागुणांना व्यासपीठ उपलब्ध करून देणे.',
-          'राष्ट्रीय सण व महत्त्वाचे सामाजिक दिवस साजरे करणे.'
-        ]
-      },
-      spo: {
-        badgeMr: 'नियम ८ • क्रीडा उद्दिष्टे',
-        badgeEn: 'Rule 8 • Sports Objectives',
-        titleMr: 'क्रीडा स्पर्धा, प्रशिक्षण व शारीरिक तंदुरुस्ती',
-        titleEn: 'Sports Tournaments, Training & Fitness Awareness',
-        items: [
-          'युवक व युवतींसाठी विविध क्रीडा स्पर्धा आयोजित करणे.',
-          'क्रिकेट, कबड्डी, खो-खो, व्हॉलीबॉल व इतर खेळांना प्रोत्साहन देणे.',
-          'क्रीडा साहित्य उपलब्ध करून देणे.',
-          'गुणवंत खेळाडूंना प्रोत्साहन व सन्मान देणे.',
-          'आरोग्य, फिटनेस व शारीरिक तंदुरुस्तीबाबत जनजागृती करणे.',
-          'क्रीडा प्रशिक्षण शिबिरे आयोजित करणे.'
-        ]
-      }
-    };
-
-    // ---- DATA: 12 Constitution Chapters (43 Rules) ----
-    const bylawsChapters = [
-      {
-        num: 'प्रकरण १',
-        title: 'संस्थेची प्राथमिक माहिती (नियम १ ते ४)',
-        summary: 'संस्थेचे नाव, नोंदणीकृत कार्यालय (नाशिक जिल्हा), कार्यक्षेत्र (नाशिक, महाराष्ट्र व भारतभर) आणि धर्मनिरपेक्ष, सेवाभावी व ना-नफा स्वरूप निश्चित करण्यात आले आहे.'
-      },
-      {
-        num: 'प्रकरण २',
-        title: 'संस्थेची प्रमुख उद्दिष्टे (नियम ५ ते ८)',
-        summary: 'शैक्षणिक, सामाजिक, सांस्कृतिक आणि क्रीडा अशा चार प्रमुख स्तंभांतर्गत शिष्यवृत्ती, वाचनालय, रक्तदान शिबिरे, पर्यावरण, कला-संस्कृती व क्रीडा स्पर्धा यांसारखे उपक्रम राबविणे.'
-      },
-      {
-        num: 'प्रकरण ३',
-        title: 'सभासदत्व (नियम ९ ते १४)',
-        summary: '१८ वर्षे पूर्ण कोणतीही भारतीय व्यक्ती सभासद होऊ शकते. संस्थापक, आजीवन, वार्षिक, सर्वसाधारण, सन्माननीय व देणगीदार असे ६ प्रकार; अधिकार, कर्तव्ये व सभासदत्व समाप्तीची पारदर्शक प्रक्रिया.'
-      },
-      {
-        num: 'प्रकरण ४',
-        title: 'संस्थेची कार्यकारिणी (नियम १५ व १६)',
-        summary: 'अध्यक्ष, उपाध्यक्ष, सचिव, सहसचिव, खजिनदार, सहखजिनदार, प्रसिद्धीप्रमुख, संपर्कप्रमुख व कार्यकारिणी सदस्य. इतर जाती व सामाजिक घटकांतील किमान ३ सदस्यांचे समावेशक प्रतिनिधित्व. कार्यकाळ: ३ वर्षे.'
-      },
-      {
-        num: 'प्रकरण ५',
-        title: 'पदाधिकाऱ्यांचे अधिकार व जबाबदाऱ्या (नियम १७ ते २३)',
-        summary: 'अध्यक्षांपासून प्रसिद्धीप्रमुख व संपर्कप्रमुखांपर्यंत प्रत्येक पदाधिकाऱ्याची कामे, अधिकार, इतिवृत्त जतन, आर्थिक नोंदी व निर्णायक मताचे नियम.'
-      },
-      {
-        num: 'प्रकरण ६',
-        title: 'सभा व बैठक (नियम २४ ते २८)',
-        summary: 'दरमहा किमान एक मासिक बैठक, दरवर्षी एक वार्षिक सर्वसाधारण सभा, विशेष सभा बोलावण्याचे नियम, १/३ उपस्थितीचा कोरम आणि साध्या बहुमताने निर्णय प्रक्रिया.'
-      },
-      {
-        num: 'प्रकरण ७',
-        title: 'आर्थिक व्यवहार (नियम २९ ते ३१)',
-        summary: 'उत्पन्नाचे वैध स्रोत (शुल्क, देणग्या, शासकीय व CSR अनुदाने), राष्ट्रीयीकृत बँकेत संयुक्त स्वाक्षरीने खाते, प्रत्येक खर्चाची पावती/व्हाउचर, १ एप्रिल ते ३१ मार्च आर्थिक वर्ष व वार्षिक लेखापरीक्षण.'
-      },
-      {
-        num: 'प्रकरण ८',
-        title: 'निवडणूक व पदाधिकारी बदल (नियम ३२ व ३३)',
-        summary: 'सर्वसाधारण सभेच्या देखरेखीखाली लोकशाही पद्धतीने गुप्त मतदान किंवा सर्वानुमते निवडणूक, तसेच पद रिक्त झाल्यास तात्पुरती नियुक्ती करण्याची प्रक्रिया.'
-      },
-      {
-        num: 'प्रकरण ९',
-        title: 'शिस्त व पारदर्शकता (नियम ३४ ते ३६)',
-        summary: 'गंभीर गैरवर्तनाविरुद्ध लेखी नोटीस व सुनावणीची संधी देऊन शिस्तभंग कारवाई, हितसंबंधांचा संघर्ष (Conflict of Interest) जाहीर करणे आणि पात्र सभासदांना नोंदी पाहण्याची सुविधा.'
-      },
-      {
-        num: 'प्रकरण १०',
-        title: 'मालमत्ता व संस्थेचा निधी (नियम ३७ व ३८)',
-        summary: 'संस्थेची सर्व स्थावर व जंगम मालमत्ता संस्थेच्याच नावावर राहील; कोणालाही वैयक्तिक मालकी सांगता येणार नाही. व्यवहार केवळ कायद्यानुसार व सक्षम प्राधिकरणाच्या मंजुरीने होतील.'
-      },
-      {
-        num: 'प्रकरण ११',
-        title: 'घटना दुरुस्ती व विसर्जन (नियम ३९ व ४०)',
-        summary: 'घटना दुरुस्तीसाठी विशेष सर्वसाधारण सभा व विशेष बहुमत आवश्यक. विसर्जनानंतर उरलेला निधी/मालमत्ता सभासदांना न वाटता समान उद्दिष्टे असलेल्या पात्र सेवाभावी संस्थेकडे हस्तांतरित होईल.'
-      },
-      {
-        num: 'प्रकरण १२',
-        title: 'अंतिम तरतुदी (नियम ४१ ते ४३)',
-        summary: 'Societies Registration Act, 1860 व Maharashtra Public Trusts Act, 1950 यांचे कायदेशीर बंधन, नियमांचे अर्थनिर्णयन व संस्थेच्या हिताचे सामूहिक संरक्षण.'
-      }
-    ];
-
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwf-CBrcMXgK5-r1ntEct_Hk1EQF9ALiNiS7RPwz9UAOmp0uUdgKgWdJNvGpgg87xqq7A/exec";
     let currentLang = 'mr';
-    let currentTab = 'edu';
+    let lastMember = null;
 
-    function renderObjectiveTab(key) {
-      currentTab = key;
-      const d = objectivesData[key];
-      const badge = currentLang === 'mr' ? d.badgeMr : d.badgeEn;
-      const title = currentLang === 'mr' ? d.titleMr : d.titleEn;
-
-      const listHtml = d.items
-        .map(
-          (item, idx) => `
-          <li class="flex items-start gap-3 p-3 rounded-xl bg-cream border border-slate-100">
-            <span class="w-6 h-6 rounded-full bg-saffron-100 text-saffron-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
-            <span class="text-sm text-slate-700 leading-relaxed">${item}</span>
-          </li>`
-        )
-        .join('');
-
-      document.getElementById('objContent').innerHTML = `
-        <div class="fade-in">
-          <span class="inline-block px-3 py-1 rounded-full bg-navy-50 text-navy-800 text-xs font-bold mb-3">${badge}</span>
-          <h3 class="text-xl sm:text-2xl font-bold text-navy-900 mb-6">${title}</h3>
-          <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">${listHtml}</ul>
-        </div>`;
+    // Navigation Tabs
+    function switchPage(pageId) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      document.querySelector(`.nav-tab[data-page="${pageId}"]`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
-    document.querySelectorAll('.obj-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.obj-tab').forEach((b) => {
-          b.classList.remove('bg-navy-800', 'text-white', 'shadow-sm');
-          b.classList.add('bg-white', 'text-navy-800', 'border', 'border-slate-200');
-        });
-        btn.classList.add('bg-navy-800', 'text-white', 'shadow-sm');
-        btn.classList.remove('bg-white', 'text-navy-800', 'border', 'border-slate-200');
-        renderObjectiveTab(btn.dataset.tab);
-      });
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchPage(btn.dataset.page));
     });
 
-    function renderAccordions(filterText = '') {
-      const container = document.getElementById('accordionContainer');
-      const query = filterText.trim().toLowerCase();
-      const filtered = bylawsChapters.filter(
-        (c) =>
-          !query ||
-          c.num.toLowerCase().includes(query) ||
-          c.title.toLowerCase().includes(query) ||
-          c.summary.toLowerCase().includes(query)
-      );
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<p class="text-center text-sm text-slate-500 py-8">कोणतेही जुळणारे प्रकरण आढळले नाही.</p>`;
-        return;
-      }
-
-      container.innerHTML = filtered
-        .map(
-          (c, i) => `
-          <div class="accordion-item rounded-2xl border border-slate-200 bg-cream overflow-hidden ${i === 0 && !query ? 'open' : ''}">
-            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-slate-50 transition cursor-pointer">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="px-2.5 py-1 rounded-lg bg-navy-800 text-white text-xs font-bold shrink-0">${c.num}</span>
-                <span class="font-bold text-sm sm:text-base text-navy-900 truncate">${c.title}</span>
-              </div>
-              <svg class="accordion-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
-            <div class="accordion-content">
-              <div class="accordion-inner">
-                <p class="px-5 pb-5 pt-1 text-sm text-slate-700 leading-relaxed border-t border-slate-200/70">${c.summary}</p>
-              </div>
-            </div>
-          </div>`
-        )
-        .join('');
-
-      container.querySelectorAll('.accordion-trigger').forEach((trigger) => {
-        trigger.addEventListener('click', () => {
-          trigger.closest('.accordion-item').classList.toggle('open');
-        });
-      });
-    }
-
-    document.getElementById('bylawSearch').addEventListener('input', (e) => {
-      renderAccordions(e.target.value);
-    });
-
+    // Language Toggle
     document.getElementById('langToggle').addEventListener('click', () => {
       currentLang = currentLang === 'mr' ? 'en' : 'mr';
-      document.querySelectorAll('[data-mr][data-en]').forEach((el) => {
+      document.querySelectorAll('[data-mr][data-en]').forEach(el => {
         el.textContent = el.getAttribute(currentLang === 'mr' ? 'data-mr' : 'data-en');
       });
-      renderObjectiveTab(currentTab);
     });
 
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-    document.querySelectorAll('.mobile-link').forEach((link) => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
+    // Objectives Data
+    const objData = {
+      edu: ['गरीब व गरजू विद्यार्थ्यांना शैक्षणिक मदत करणे.', 'शालेय साहित्य, वह्या व पुस्तके वाटप करणे.', 'गुणवंत विद्यार्थ्यांना शिष्यवृत्ती देणे.', 'स्पर्धा परीक्षा व करिअर मार्गदर्शन केंद्र सुरू करणे.', 'संगणक प्रशिक्षण व डिजिटल साक्षरता राबविणे.', 'वाचनालय व अभ्यासिका सुरू करणे.'],
+      soc: ['गरजू, अनाथ व वंचित घटकांना मदत करणे.', 'रक्तदान व आरोग्य तपासणी शिबिरे आयोजित करणे.', 'वृक्षारोपण व स्वच्छता अभियान राबविणे.', 'महिला सक्षमीकरण व बालकल्याण कार्य करणे.', 'व्यसनमुक्ती व संविधान जनजागृती अभियान राबविणे.'],
+      cul: ['भारतीय कला, संस्कृती व परंपरांचे संवर्धन करणे.', 'महापुरुषांच्या जयंती व प्रबोधनात्मक कार्यक्रम घेणे.', 'नृत्य, गायन, नाट्य व युवा कलागुणांना प्रोत्साहन देणे.', 'राष्ट्रीय सण व सामाजिक दिवस साजरे करणे.'],
+      spo: ['युवक-युवतींसाठी विविध क्रीडा स्पर्धा आयोजित करणे.', 'क्रिकेट, कबड्डी, खो-खो, व्हॉलीबॉल खेळांना प्रोत्साहन देणे.', 'क्रीडा साहित्य वाटप व गुणवंतांचा सन्मान करणे.', 'शारीरिक तंदुरुस्ती व प्रशिक्षण शिबिरे घेणे.']
+    };
 
+    function renderObj(key) {
+      document.querySelectorAll('.obj-btn').forEach(b => {
+        b.classList.remove('bg-navy-800', 'text-white');
+        b.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      const activeBtn = document.querySelector(`.obj-btn[data-obj="${key}"]`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-navy-800', 'text-white');
+        activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+      }
+      document.getElementById('objBox').innerHTML = `<ul class="grid grid-cols-1 md:grid-cols-2 gap-3">${
+        objData[key].map((item, i) => `<li class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-sm flex gap-2.5"><span class="font-bold text-saffron-600">${i+1}.</span><span>${item}</span></li>`).join('')
+      }</ul>`;
+    }
+    renderObj('edu');
+
+    // 12 Chapters Summary
+    const chapters = [
+      ['प्रकरण १', 'प्राथमिक माहिती (नियम १–४)', 'नाव, नाशिक कार्यालय, कार्यक्षेत्र व धर्मनिरपेक्ष/ना-नफा स्वरूप.'],
+      ['प्रकरण २', 'प्रमुख उद्दिष्टे (नियम ५–८)', 'शैक्षणिक, सामाजिक, सांस्कृतिक व क्रीडा उपक्रम.'],
+      ['प्रकरण ३', 'सभासदत्व (नियम ९–१४)', '६ प्रकार, अधिकार, कर्तव्ये व १८+ पात्रता.'],
+      ['प्रकरण ४', 'कार्यकारिणी (नियम १५–१६)', 'पदाधिकारी, किमान ३ समावेशक सदस्य, ३ वर्षे कार्यकाळ.'],
+      ['प्रकरण ५', 'अधिकार व जबाबदाऱ्या (नियम १७–२३)', 'अध्यक्ष ते संपर्कप्रमुख सर्व पदांची कार्ये.'],
+      ['प्रकरण ६', 'सभा व बैठक (नियम २४–२८)', 'मासिक बैठक, वार्षिक सभा, १/३ कोरम व बहुमत निर्णय.'],
+      ['प्रकरण ७', 'आर्थिक व्यवहार (नियम २९–३१)', 'संयुक्त बँक खाते, पावती/व्हाउचर व वार्षिक ऑडिट.'],
+      ['प्रकरण ८', 'निवडणूक (नियम ३२–३३)', 'लोकशाही पद्धतीने गुप्त मतदान व रिक्त पद भरणे.'],
+      ['प्रकरण ९', 'शिस्त व पारदर्शकता (नियम ३४–३६)', 'शिस्तभंग कारवाई व हितसंबंध संघर्ष जाहीर करणे.'],
+      ['प्रकरण १०', 'मालमत्ता व निधी (नियम ३७–३८)', 'संस्थेच्या नावावर मालमत्ता; वैयक्तिक लाभास बंदी.'],
+      ['प्रकरण ११', 'घटना दुरुस्ती व विसर्जन (नियम ३९–४०)', 'विशेष बहुमत व समान सेवाभावी संस्थेकडे निधी हस्तांतरण.'],
+      ['प्रकरण १२', 'अंतिम तरतुदी (नियम ४१–४३)', 'Societies Act 1860 व Public Trusts Act 1950 बंधन.']
+    ];
+    document.getElementById('chaptersList').innerHTML = chapters.map(c =>
+      `<div class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+        <span class="font-bold text-navy-800 w-24 shrink-0">${c[0]}</span>
+        <span class="font-semibold text-slate-900 sm:w-64 shrink-0">${c[1]}</span>
+        <span class="text-slate-600">${c[2]}</span>
+      </div>`
+    ).join('');
+
+    // Modal & Form Submission
     const modal = document.getElementById('membershipModal');
     const form = document.getElementById('membershipForm');
     const successBox = document.getElementById('membershipSuccess');
@@ -917,24 +467,15 @@
     function openMembershipModal() {
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
     }
-
     function closeMembershipModal() {
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      document.body.style.overflow = '';
       form.reset();
       form.classList.remove('hidden');
       successBox.classList.add('hidden');
     }
-
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeMembershipModal();
-    });
-
-    // Save registration to Google Sheets + Send confirmation email
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwf-CBrcMXgK5-r1ntEct_Hk1EQF9ALiNiS7RPwz9UAOmp0uUdgKgWdJNvGpgg87xqq7A/exec";
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeMembershipModal(); });
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -943,9 +484,10 @@
       const phone = document.getElementById('mPhone').value.trim();
       const type = document.getElementById('mType').value;
       const regId = "SSK-" + Math.floor(100000 + Math.random() * 900000);
+      lastMember = { name, type, regId, date: new Date().toLocaleDateString('en-IN') };
 
       document.getElementById('successDetails').textContent =
-        `${name} जी, तुमची "${type}" साठीची नोंदणी यशस्वीरित्या जतन केली गेली आहे. नोंदणी क्रमांक (Reg ID): ${regId}`;
+        `${name} जी, तुमची "${type}" नोंदणी पूर्ण झाली आहे. नोंदणी क्रमांक (Reg ID): ${regId}`;
       form.classList.add('hidden');
       successBox.classList.remove('hidden');
 
@@ -953,19 +495,38 @@
         method: "POST",
         mode: "no-cors",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          reg_id: regId,
-          name: name,
-          email: email,
-          phone: phone,
-          membership_type: type
-        })
-      }).catch((err) => console.error("Sheet sync error:", err));
+        body: JSON.stringify({ reg_id: regId, name, email, phone, membership_type: type })
+      }).catch(err => console.error(err));
     });
 
-    // Initial Render
-    renderObjectiveTab('edu');
-    renderAccordions();
+    function downloadCertificate() {
+      if (!lastMember) return;
+      const w = window.open('', '_blank', 'width=850,height=600');
+      w.document.write(`
+        <html><head><title>Membership Certificate - ${lastMember.regId}</title>
+        <style>
+          body{font-family:Arial,sans-serif;text-align:center;padding:40px;background:#f8fafc;}
+          .cert{border:10px double #0a2463;padding:40px;background:#fff;max-width:720px;margin:auto;position:relative;}
+          .tri{height:8px;background:linear-gradient(90deg,#FF9933 33%,#fff 33% 66%,#138808 66%);margin-bottom:25px;}
+          h1{color:#0a2463;margin:5px 0;font-size:22px;}
+          h2{color:#ea580c;margin:20px 0 10px;font-size:26px;}
+          .name{font-size:28px;font-weight:bold;color:#0a2463;border-bottom:2px solid #cbd5e1;display:inline-block;padding:4px 24px;margin:12px 0;}
+        </style></head>
+        <body>
+          <div class="cert">
+            <div class="tri"></div>
+            <h1>शैक्षणिक, सामाजिक, सांस्कृतिक व क्रीडा बहुउद्देशीय संस्था</h1>
+            <p style="font-size:13px;color:#475569;">नाशिक, महाराष्ट्र • Societies Act 1860 & Public Trusts Act 1950</p>
+            <h2>सभासदत्व नोंदणी प्रमाणपत्र</h2>
+            <p>प्रमाणित करण्यात येते की,</p>
+            <div class="name">${lastMember.name}</div>
+            <p>यांनी संस्थेचे <strong>"${lastMember.type}"</strong> म्हणून यशस्वीरित्या नोंदणी केली आहे.</p>
+            <p style="margin-top:25px;font-size:14px;"><strong>नोंदणी क्रमांक:</strong> ${lastMember.regId} &nbsp;|&nbsp; <strong>दिनांक:</strong> ${lastMember.date}</p>
+            <br/><button onclick="window.print()" style="padding:10px 22px;background:#0a2463;color:#fff;border:none;border-radius:6px;cursor:pointer;">Print / Save as PDF</button>
+          </div>
+        </body></html>`);
+      w.document.close();
+    }
   </script>
 </body>
 </html>
